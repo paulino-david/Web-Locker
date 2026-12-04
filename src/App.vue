@@ -1,17 +1,17 @@
 <script setup>
-import login from './Components/login.vue'
-import logo from './Components/logo.vue'
+import "animate.css"
+import { RouterView } from 'vue-router';
+
+
 </script>
 
 <template>
   <main>
-    <logo/>
-
-    <login />
+    <RouterView />
   </main>
 </template>
 
-<style lang="sass" scoped>
+<style lang="sass">
 
 * 
   margin: 0
@@ -19,7 +19,10 @@ import logo from './Components/logo.vue'
   box-sizing: border-box
   font-family: "Roboto", sans-serif
   font-size: 16px
-
+  h2
+    font-size: 1.5rem
+  list-style: none
+  
 main
   display: flex
   flex-direction: column
@@ -28,5 +31,7 @@ main
   height: 100dvh
   // gap: rem
   background-color: #f6f4f1
+
+
 
 </style>

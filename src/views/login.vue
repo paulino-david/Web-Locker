@@ -1,20 +1,22 @@
 <script setup>
 import { ref } from 'vue'
+import logo from '../Components/logo.vue'
 
 const contraseña = ref("")
 const usuario = ref("")
 
 const showPasswd = ref(false)
 
-
 </script>
 
-<template>
+<template >
 
-    <form @submit.prevent="" action="">
+    <logo/>
+
+    <form class="animate__animated animate__fadeIn" @submit.prevent="" action="">
         <fieldset>
             <legend>
-                <h2>Login</h2> <samp><i class="fa-solid fa-briefcase"></i></samp>
+                <h2>Login</h2> <samp><i class="fa-solid fa-fingerprint"></i></samp>
             </legend>
 
             <div class="inputs">
@@ -30,21 +32,13 @@ const showPasswd = ref(false)
                 </div>
             </div>
 
-            <!-- <div> -->
-
-            <!-- <div class="olvidapasswd"> -->
-            <a href="">¿Has olvidado tu contraseña?</a>
-            <!-- </div> -->
-
-
+            <router-link to="">¿Olvidaste tu contraseña? Cambiala</router-link>
+      
             <button type="submit">
                 Iniciar sesion
             </button>
-            <a href="">¿No tienes cuenta?</a>
 
-            <!-- </div> -->
-
-
+            <router-link to="/Register">¿No tienes cuenta? Registrate</router-link>
 
         </fieldset>
     </form>
@@ -72,6 +66,7 @@ fieldset
         align-items: center
         gap: 1rem
         padding: 0 1rem
+
 
     .inputs
         display: flex
@@ -151,6 +146,7 @@ fieldset
         align-items: center
         justify-content: center
         overflow: hidden
+        width: 90%
         // height:30%
     fieldset
         width: 100%

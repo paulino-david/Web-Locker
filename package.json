@@ -13,6 +13,7 @@
     "format": "prettier --write --experimental-cli src/"
   },
   "dependencies": {
+    "animate.css": "^4.1.1",
     "sass-embedded": "^1.108.2",
     "vue": "rc",
     "vue-router": "^5.3.1"
