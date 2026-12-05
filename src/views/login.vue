@@ -1,11 +1,23 @@
 <script setup>
 import { ref } from 'vue'
 import logo from '../Components/logo.vue'
+import { mialert } from '@/js/sweetalert.js'
 
 const contraseña = ref("")
 const usuario = ref("")
 
 const showPasswd = ref(false)
+
+const log_in= () =>{
+    if (!usuario.value || !contraseña.value){
+
+        mialert("Formulario incompleto","","error","top",false,true,true)
+    }
+    else{
+        mialert("Logueado correctamente","","success","top",false,true,true)
+
+    }
+}
 
 </script>
 
@@ -13,7 +25,7 @@ const showPasswd = ref(false)
 
     <logo/>
 
-    <form class="animate__animated animate__fadeIn" @submit.prevent="" action="">
+    <form class="animate__animated animate__fadeIn" @submit.prevent="log_in" action="">
         <fieldset>
             <legend>
                 <h2>Login</h2> <samp><i class="fa-solid fa-fingerprint"></i></samp>
@@ -61,11 +73,6 @@ fieldset
     justify-content: center
     gap: 1.5rem
 
-    legend
-        display: flex
-        align-items: center
-        gap: 1rem
-        padding: 0 1rem
 
 
     .inputs
@@ -102,10 +109,6 @@ fieldset
                 border: 2px solid #8080804f
                 transition: 2s
 
-
-
-
-
     button
         color: #F3F6F4
         width: 50%
@@ -117,9 +120,6 @@ fieldset
         background-color: #005A9C
         font-weight: 600
         cursor: pointer
-
-        
-
 
 
 // ul

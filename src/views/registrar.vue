@@ -1,7 +1,9 @@
 <script setup>
 import { ref } from 'vue'
 import logo from '../Components/logo.vue'
+import { mialert } from '@/js/sweetalert.js'
 
+const email = ref("")
 const usuario = ref("")
 
 const showPasswd = ref(false)
@@ -17,6 +19,7 @@ const caracterEspecial = ref(false)
 const longitud = ref(false)
 
 
+
 const validarContrasena = () => {
 
     mayuscula.value = /[A-Z]/.test(contraseña.value)
@@ -26,13 +29,32 @@ const validarContrasena = () => {
 
 }
 
+const registrarUsuario = () =>{
+    if (!email.value || !usuario.value || !contraseña.value || !verfContraseña.value){
+        mialert("Formulario incompleto","","error","top",false,true,true)
+    }
+
+    else{
+
+        if (!longitud || !caracterEspecial || !numero || !mayuscula || contraseña.value!=verfContraseña.value){
+        mialert("Contraseñas invalidas","","error","top",false,true,true)
+
+        }
+        else{
+
+            mialert("Usuario registrado correctamente","","success","top",false,true,true)
+        }
+
+    }
+}
+
 </script>
 
 <template>
 
     <logo />
 
-    <form class="animate__animated animate__fadeIn" @submit.prevent="" action="">
+    <form class="animate__animated animate__fadeIn" @submit.prevent="registrarUsuario" action="">
         <fieldset>
             <legend>
                 <h2>Register</h2> <samp><i class="fa-solid fa-id-card"></i></samp>
@@ -41,7 +63,7 @@ const validarContrasena = () => {
             <div class="inputs">
                 <div class="input">
                     <samp><i class="fa-solid fa-envelope"></i></samp>
-                    <input v-model="usuario" placeholder="Email" @input="() => usuario" type="email" name="" id="">
+                    <input v-model="email" placeholder="Email" type="email" name="" id="">
                 </div>
                 <div class="input">
                     <samp><i class="fa-solid fa-user"></i></samp>
@@ -53,15 +75,15 @@ const validarContrasena = () => {
                     <input @input="validarContrasena" v-model="contraseña" placeholder="Contraseña"
                         :type="showPasswd ? 'text' : 'password'" name="" id=""><samp><i
                             @click="showPasswd = !showPasswd"
-                            :class='["see", "fa-solid", showPasswd ? "fa-eye" : "fa-eye-slash"]'></i></samp>
+                            :class='["fa-solid", showPasswd ? "fa-eye" : "fa-eye-slash"]'></i></samp>
                 </div>
-                <div class="input">
+                <div :class='[verfContraseña && verfContraseña == contraseña ? "samePasswd" : "no-samePasswd","input"]'>
                     <samp><i class="fa-solid fa-lock"></i></samp>
                     <input v-model="verfContraseña" placeholder="Repita la contraseña"
                         :type="showVerfPasswd ? 'text' : 'password'" name=""
-                        :class='["no-samePasswd",verfContraseña == contraseña ? "samePasswd" : ""]' id=""><samp><i
+                         id=""><samp><i
                             @click="showVerfPasswd = !showVerfPasswd"
-                            :class='["see", "fa-solid", showVerfPasswd ? "fa-eye" : "fa-eye-slash"]'></i></samp>
+                            :class='["fa-solid", showVerfPasswd ? "fa-eye" : "fa-eye-slash"]'></i></samp>
                 </div>
 
                 <div class="validaciones">
@@ -116,11 +138,7 @@ fieldset
     justify-content: center
     gap: 1.5rem
 
-    legend
-        display: flex
-        align-items: center
-        gap: 1rem
-        padding: 0 1rem
+
 
     .inputs
         display: flex
@@ -184,17 +202,15 @@ fieldset
         color: red
         transition: .8s
 
-
     .checked
         color: green
         transition: .8s 
 
 .samePasswd
-    border: 2px solid green
+    border: 2px solid green !important
 
 .no-samePasswd
-    border: 2px solid red    
-
+    border: 2px solid red  !important
 
 @media only screen and (max-width: 500px)
     form
