@@ -1,0 +1,18 @@
+[33ma1d65d2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m, [m[1;31mWeb-Locker/dev[m[33m)[m HEAD@{0}: reset: moving to HEAD~1
+[33m6f0a321[m HEAD@{1}: reset: moving to HEAD~1
+[33m0a25098[m HEAD@{2}: commit: CRUD user-passwd DONE > NGINX
+[33m6f0a321[m HEAD@{3}: reset: moving to HEAD~1
+[33m774d377[m HEAD@{4}: commit: CRUD user-passwd DONE > NGINX
+[33m6f0a321[m HEAD@{5}: reset: moving to HEAD~1
+[33md015e46[m HEAD@{6}: commit: CRUD user-passwd DONE > NGINX
+[33m6f0a321[m HEAD@{7}: commit: CRUD user-passwd DONE > NGINX
+[33ma1d65d2[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mdev[m[33m, [m[1;31mWeb-Locker/dev[m[33m)[m HEAD@{8}: commit: Verificacion de codigo > BBDD y validar
+[33md3af746[m HEAD@{9}: commit: Conexiones > Servidor & Cliente
+[33md945a01[m HEAD@{10}: commit: Verificacion de email > poder poner parametros para hacerlo reutilizable
+[33m6b35075[m HEAD@{11}: commit: Verificar email
+[33m7d7a52f[m HEAD@{12}: commit: Varificar Correos > empezando
+[33mac36f81[m HEAD@{13}: commit: Cambiar contraseña > Verificar usuario primero por email
+[33m2c3f4a2[m HEAD@{14}: commit: Registar > Validacion de contraseñas
+[33mf6e8716[m HEAD@{15}: commit: Login > Añadir alert y conectar a base de datos
+[33mef3cd1e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{16}: checkout: moving from master to dev
+[33mef3cd1e[m[33m ([m[1;32mmaster[m[33m)[m HEAD@{17}: commit (initial): Comienzo de Web-Locker
