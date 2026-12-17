@@ -15,6 +15,23 @@ import Passwd from "./views/Sesion/passwd.vue";
 
 <style lang="sass">
 
+.popUp
+  border-radius: 15px
+  .ok
+    background-color: red
+    width: 10rem
+
+  .sweetIcono
+    i
+      font-size: 3rem
+    border: none
+
+.sweetBorrar
+  background-color: #f6f4f1
+  backdrop-filter: blur(4px)
+
+
+
 .alerta
   color: black
   display: flex

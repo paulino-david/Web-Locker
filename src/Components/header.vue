@@ -9,7 +9,8 @@
         </div>
         <div class="input-select">
             <div class="input">
-                <input type="search" class="buscar">
+                <input type="search" placeholder="Buscar web" class="buscar">
+            <i class="fa-solid fa-magnifying-glass"></i>
             </div>
             <div class="select">
                 <select name="" id="">
@@ -19,8 +20,12 @@
         </div>
         <div class="add-web-btn">
             <button>
-                <i class="fa-solid fa-plus"></i>
+                Añadir web <i class="fa-solid fa-plus"></i>
             </button>
+            <div class="perfil">
+                <img src="../../img/Perfil_pro.jpeg" alt="">
+            </div>
+
         </div>
     </div>
 </template>
@@ -30,37 +35,85 @@
 .header
     display: flex
     align-items: center
-    width: 100%
+    width: 95% 
     justify-content: space-between
-    // height: 10rem
+    height: 5rem
     border: solid 2px rgba(0, 0, 0, 0.25)
+    border-radius: 5px
+    padding: 0 1rem
+
     .img
-        width: 20%
+        width: 15%
         height: 100%
         display: flex
         justify-content: center
         align-items: center
         // background-color: red
         img
-            width: 100%
-            height: 50%
+            width: 90%
+            height: 100%
             object-fit: cover
 
-    
     .input-select
-        width: 60%
+        width: 75%
         display: flex
         justify-content: center
+        align-items: center
         gap: 1rem
         .input
             width: 50%
-            height: 3rem
+            display: flex
+            align-items: center
+            // height: 2rem
+            border-radius: 10px
+            padding: .5rem
+            background-color: rgba(217, 217, 217, 0.62)
             input
+                padding: 0rem 1rem
                 height: 100%
                 width: 100%
+                border: none
+                border-radius: 10px
+                outline: none
+                font-size: 16px
+                background-color: transparent
+
+        select 
+            background-color: rgba(217, 217, 217, 0.62)
+            border: none
+            padding: .5rem
+            border-radius: 10px
+            // width: 100%
+            color: rgba(0, 0, 0, 0.50)
+        i
+            color: rgba(0, 0, 0, 0.50)
+            
 
     .add-web-btn
-        width: 20%
+        width: 22%
+        display: flex
+        gap: 1rem
+        height: 100%
+        align-items: center
+        justify-content: end
+        // background-color: red
+        button
+            // width: 30%
+            height: 50%
+            font-size: 1rem
+        .perfil
+            width: 15%
+            // height: 50%
+            img
+                width: 100%
+                border-radius: 20rem
 
+@media only screen and (max-width:480px)
+    .add-web-btn
+        display: none !important
+    .input
+        width: 100% !important
+    select
+        display: none !important
 
 </style>

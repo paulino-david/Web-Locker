@@ -11,6 +11,9 @@
 * {
   list-style: none;
 }
+* select, * button, * a {
+  cursor: pointer;
+}
 
 body {
   background-color: #f6f4f1;
@@ -22,6 +25,8 @@ main {
   justify-content: center;
   align-items: center;
   height: 100dvh;
+  padding: 1rem;
+  position: relative;
 }
 
 legend {
