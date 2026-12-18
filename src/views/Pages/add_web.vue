@@ -1,0 +1,292 @@
+<script setup lang="ts">
+import Header from '@/Components/header.vue';
+import Mini_menu from '@/Components/mini_menu.vue';
+// import Tarjeta from '@/Components/tarjeta.vue';
+
+import { router } from '@/router/index.js'
+import { ref } from 'vue';
+
+const img_perfil = ref("https://d2gg9evh47fn9z.cloudfront.net/800px_COLOURBOX9585966.jpg")
+
+const ref_perfil = ref()
+
+const img_choosed= ref()
+const nombre = ref()
+const dominio = ref()
+const alias = ref()
+const email = ref()
+const descripcion = ref()
+
+const onFile = (event:Event) =>{
+
+    const file = (event.target as HTMLInputElement).files?.[0] ?? null
+    img_choosed.value = file
+    // console.log(img_choosed.value)
+    img_perfil.value = URL.createObjectURL(file) ?? 'https://d2gg9evh47fn9z.cloudfront.net/800px_COLOURBOX9585966.jpg'
+
+}
+
+const subirWeb = async () =>{
+    const form = new FormData()
+
+    form.append("foto",img_choosed.value)
+    form.append("nombre",nombre.value)
+    form.append("dominio",dominio.value)
+    form.append("alias",alias.value)
+    form.append("email",email.value)
+    form.append("descripcion",descripcion.value)
+
+    const api = await axios.create({baseUrl:"/api"})
+
+    const axxios = await api.post("/subirWeb",form)
+    const respuesta = await axxios.data
+
+    console.log(respuesta)
+
+}
+
+</script>
+
+
+<template>
+
+    <div class="new-web animate__animated animate__fadeIn">
+        <Header :buscar="false" :new_web="false"></Header>
+        <Mini_menu></Mini_menu>
+        <div class="webs">
+            <div class="div-volver">
+
+                <i @click="() => router.push({ name: 'Dashboard' })" class="fa-solid fa-angle-left"></i>
+                <h2>
+                    Añadir nueva web
+                </h2>
+
+            </div>
+
+            <div class="down-web">
+
+                <div class="mis_webs">
+    
+                    <form @submit="subirWeb" class="formulario" action="">
+    
+                        <div class="inputs">
+                            <div class="input">
+                                <label for="Nombre">Nombre</label>
+                                <input name="Nombre" type="text" placeholder="Web">
+                            </div>
+                            <div class="input">
+                                <label for="Dominio">Dominio</label>
+                                <input name="Dominio" type="text" placeholder="web.com">
+                            </div>
+                        </div>
+    
+                        <div class="inputs">
+                            <div class="input">
+                                <label for="Alias">Alias</label>
+                                <input name="Alias" type="text" placeholder="Un nombre breve de la web" maxlength="10">
+                            </div>
+                            <div class="input">
+                                <label for="Email">Email</label>
+                                <input name="Email" type="email" placeholder="web@gmail.com">
+                            </div>
+                        </div>
+    
+                        <div class="inputs">
+                            <div class="input">
+                                <label for="Descripcion">Descripcion</label>
+                                <textarea name="Descripcion" id="" placeholder="Esta web sirve para ..."></textarea>
+                            </div>
+    
+                        </div>
+
+                        <div class="subir-btn">
+                            <button type="submit">
+                                Subir <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </button>
+                        </div>
+    
+                    </form>
+    
+                </div>
+    
+                <aside class="info_webs">
+    
+                    <div class="web_perfil">
+                        <img :src="img_perfil" @click="()=>ref_perfil?.click()" >
+                    </div>
+
+                    <input :style="{display:'none'}" ref="ref_perfil" @change="onFile" type="file" value="" name="" id="" accept="image/*">
+
+                    <div class="perfilDown">
+                        <h3>
+                            Foto de perfil de la web
+                        </h3>
+                        <button type="button">
+                            Guardar
+                        </button>
+                    </div>
+
+    
+                </aside>
+            </div>
+        </div>
+
+    </div>
+
+
+</template>
+
+<style lang="sass" scoped>
+.new-web
+    width: 100%
+    height: 100%
+    display: flex
+    flex-direction: column
+    align-items: center
+    justify-content: center
+    position: relative
+    gap: 1rem
+
+    .webs
+        height: 90%
+        width: 92%
+        display: flex
+        flex-direction: column
+        gap: 30px
+        padding: 1rem
+
+        .down-web
+            display: flex
+            gap: 30px
+
+        .div-volver
+            display: flex
+            gap: 1rem
+            align-items: center
+
+            i
+                font-size: 1.5rem
+                font-weight: bolder
+                cursor: pointer
+
+        .mis_webs
+            display: flex
+            flex-direction: column
+            width: 80%
+            gap: 2rem
+
+
+            .formulario
+                display: flex
+                flex-direction: column
+                gap: 1rem
+
+                .inputs
+                    display: flex
+                    gap: 2rem
+
+                    .input
+                        width: 50%
+                        display: flex
+                        gap: 1rem
+                        flex-direction: column
+
+                        input,textarea
+                            width: 100%
+                            height: 3rem
+                            padding: 1rem
+                            border-radius: 8px
+                            border: none
+                            outline: none
+                            background-color: rgba(0, 0, 0, 0.06)
+                            resize: none
+
+                    
+                        textarea
+                            height: 7rem
+                            
+
+
+        .info_webs
+            width: 20%
+            display: flex
+            flex-direction: column
+            justify-content: flex-start
+            align-items: center
+            gap: 2rem
+            // background-color: red
+
+
+            .web_perfil
+                display: flex
+                align-items: center
+                justify-content: center
+                height: 15rem
+                width: 15rem
+                // background-color: red
+                cursor: pointer
+                
+                img
+                    width: 100%
+                    height: 100%
+                    // height: 10rem
+                    border-radius: 20rem
+                    object-fit: cover
+                    object-position: top
+
+            .perfilDown
+                display: flex
+                flex-direction: column
+                // height: 70%
+                justify-content: center
+                align-items: center
+                gap: 1rem
+                // background-color: green
+
+            
+    .addmore
+        display: none !important
+
+    .subir-btn
+        width: 100%
+        justify-content: center
+        display: flex
+        margin-top: 2rem
+        button
+            width: 30%
+
+    
+@media only screen and (max-width: 480px)
+
+    .webs
+        flex-direction: column-reverse
+
+    .info_webs
+        display: none
+
+    .mis_webs,.webs
+        width: 100% !important
+    .seccion_webs
+        width: 100% !important
+        padding: auto 0
+
+    .addmore
+        display: none !important
+
+    .inputs
+        flex-direction: column
+
+    .down-web
+        flex-direction: column-reverse
+        overflow-y: auto
+
+    .info_webs
+        justify-content: center !important
+        width: 100% !important
+
+    .subir-btn
+        button
+            font-size: 1.5rem
+            width: 50% !important
+
+</style>

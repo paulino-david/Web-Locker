@@ -85,7 +85,7 @@ import Tarjeta from '@/Components/tarjeta.vue';
 
 </template>
 
-<style lang="sass" >
+<style lang="sass" scoped>
 .dashboard
     width: 100%
     height: 100%
@@ -101,6 +101,7 @@ import Tarjeta from '@/Components/tarjeta.vue';
         display: flex
         gap: 30px
         padding: 1rem
+        
         .mis_webs
             display: flex
             flex-direction: column
@@ -167,11 +168,13 @@ import Tarjeta from '@/Components/tarjeta.vue';
                             background-color: rgba(0, 0, 0, 0.10)
                             padding: .3rem
                             border-radius: .5rem
+
+        
 @media only screen and (max-width: 480px)
     .info_webs
         display: none
 
-    .mis_webs
+    .mis_webs,.webs
         width: 100% !important
     .seccion_webs
         width: 100% !important

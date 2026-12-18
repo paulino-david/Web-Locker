@@ -1,4 +1,11 @@
 <script setup>
+import { router } from '@/router/index.js';
+
+defineProps({
+    buscar:{type:Boolean,default:true},
+    new_web:{type:Boolean,default:true}
+})
+
 
 </script>
 
@@ -7,7 +14,7 @@
         <div class="img">
             <img src="../../img/web-locker.png" alt="">
         </div>
-        <div class="input-select">
+        <div class="input-select" v-show="buscar">
             <div class="input">
                 <input type="search" placeholder="Buscar web" class="buscar">
             <i class="fa-solid fa-magnifying-glass"></i>
@@ -19,7 +26,7 @@
             </div>
         </div>
         <div class="add-web-btn">
-            <button>
+            <button v-show="new_web" @click="()=> router.push({name:'Nueva web'})">
                 Añadir web <i class="fa-solid fa-plus"></i>
             </button>
             <div class="perfil">
@@ -30,7 +37,7 @@
     </div>
 </template>
 
-<style lang="sass" scoped>
+<style lang="sass" >
 
 .header
     display: flex

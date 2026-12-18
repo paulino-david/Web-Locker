@@ -1,12 +1,24 @@
 <script setup>
+
 import { ref } from 'vue';
+import { router } from '@/router/index.js'
+import { useRoute } from 'vue-router';
+
 
 const menu = ref(false)
+
+const ruta = useRoute()
+const origen = ruta.query.origin
+console.log(origen)
+
 </script>
 
 <template>
     <div class="menu-btns">
-        <button v-show="menu" class="menu ">
+        <div v-show="menu" class="perfil menu animate__animated animate__slideInUp">
+            <img src="../../img/Perfil_pro.jpeg" alt="Perfil del usuario">
+        </div>
+        <button  :style="{display: origen=='Dashboard'?'none':'flex'}" @click="()=> router.push({name:'Nueva web',query:{origin:'Dashboard'}})" v-show="menu" class="menu animate__animated animate__slideInUp ">
             <i class="fa-solid fa-plus"></i>
         </button>
         <button class="menu" @click="menu=!menu">
@@ -18,23 +30,41 @@ const menu = ref(false)
 <style lang="sass">
 .menu-btns
     position: absolute
-    display: flex
+    display: none
     flex-direction: column
+    justify-content: center
+    align-items: center
     bottom: 0
     right: 0
     gap: 1rem
     margin-right: 1rem 
-        
+    
 
+    
     .menu
-        width: 3.5rem
-        height: 3.5rem
+        width: 4rem
+        height: 4rem
         border-radius: 20rem
         padding: 1rem
-        font-size: 2rem
+        font-size: 2.5rem
         display: flex
         align-items: center
         justify-content: center
+
+        img
+            width: 100%
+            height: 100%
+            border-radius: 20rem
+
+    .addmore, .perfil
+        width: 3.5rem
+        height: 3.5rem
+        padding: 1rem
+
+    .perfil
+        padding: 0
+
+
 
 
 @media only screen and (max-width: 480px)

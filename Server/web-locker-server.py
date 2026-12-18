@@ -99,5 +99,19 @@ def verificar_code_passwd():
     return jsonify(datos=False,icono="error"), 401
 
 
+@app.post("/api/subir_nueva_web")
+def nueva_web():
+
+    perfil = request.form["foto"]
+    nombre = request.form["nombre"]
+    dominio = request.form["dominio"]
+    alias = request.form["alias"]
+    email = request.form["email"]
+    descripcion = request.form["descripcion"]
+
+    print(perfil)
+
+    return jsonify(data=True),200
+
 if __name__ =="__main__":
     app.run(host="0.0.0.0",port=8080,debug=True)
