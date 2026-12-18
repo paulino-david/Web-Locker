@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import Header from '@/Components/header.vue';
 import Mini_menu from '@/Components/mini_menu.vue';
+import { mialert } from '@/js/sweetalert.js';
 // import Tarjeta from '@/Components/tarjeta.vue';
 
 import { router } from '@/router/index.js'
@@ -10,7 +11,7 @@ const img_perfil = ref("https://d2gg9evh47fn9z.cloudfront.net/800px_COLOURBOX958
 
 const ref_perfil = ref()
 
-const img_choosed= ref()
+const img_choosed= ref(img_perfil.value)
 const nombre = ref()
 const dominio = ref()
 const alias = ref()
@@ -27,21 +28,41 @@ const onFile = (event:Event) =>{
 }
 
 const subirWeb = async () =>{
-    const form = new FormData()
 
-    form.append("foto",img_choosed.value)
-    form.append("nombre",nombre.value)
-    form.append("dominio",dominio.value)
-    form.append("alias",alias.value)
-    form.append("email",email.value)
-    form.append("descripcion",descripcion.value)
+    try{
 
-    const api = await axios.create({baseUrl:"/api"})
+        let inputs = [nombre.value,dominio.value,alias.value,email.value,descripcion.value]
 
-    const axxios = await api.post("/subirWeb",form)
-    const respuesta = await axxios.data
+        // console.log(inputs.includes(undefined))
 
-    console.log(respuesta)
+        if (!inputs.includes(undefined)){
+
+            const form = new FormData()
+        
+            form.append("foto",img_choosed.value)
+            form.append("nombre",nombre.value)
+            form.append("dominio",dominio.value)
+            form.append("alias",alias.value)
+            form.append("email",email.value)
+            form.append("descripcion",descripcion.value)
+        
+            const api = axios.create({baseURL:"/api"})
+        
+            const axxios = await api.post("/subir_nueva_web",form)
+            const respuesta = await axxios.data
+        
+            console.log(respuesta)
+            mialert("Web subida con exito","","success","top",false,true,true)
+        }
+        else{
+            mialert("Formulario incompleto","","error","top",false,true,true)
+        }
+
+    }
+    catch (e){
+        console.log(e.status)
+        mialert("Error en el servidor","","error","top",false,true,true)
+    }
 
 }
 
@@ -67,34 +88,34 @@ const subirWeb = async () =>{
 
                 <div class="mis_webs">
     
-                    <form @submit="subirWeb" class="formulario" action="">
+                    <form @submit.prevent="subirWeb" class="formulario" action="">
     
                         <div class="inputs">
                             <div class="input">
                                 <label for="Nombre">Nombre</label>
-                                <input name="Nombre" type="text" placeholder="Web">
+                                <input name="Nombre" type="text" v-model="nombre" placeholder="Web">
                             </div>
                             <div class="input">
                                 <label for="Dominio">Dominio</label>
-                                <input name="Dominio" type="text" placeholder="web.com">
+                                <input name="Dominio" type="text" v-model="dominio" placeholder="web.com">
                             </div>
                         </div>
     
                         <div class="inputs">
                             <div class="input">
                                 <label for="Alias">Alias</label>
-                                <input name="Alias" type="text" placeholder="Un nombre breve de la web" maxlength="10">
+                                <input name="Alias" type="text" v-model="alias" placeholder="Un nombre breve de la web" maxlength="10">
                             </div>
                             <div class="input">
                                 <label for="Email">Email</label>
-                                <input name="Email" type="email" placeholder="web@gmail.com">
+                                <input name="Email" type="email" v-model="email" placeholder="web@gmail.com">
                             </div>
                         </div>
     
                         <div class="inputs">
                             <div class="input">
                                 <label for="Descripcion">Descripcion</label>
-                                <textarea name="Descripcion" id="" placeholder="Esta web sirve para ..."></textarea>
+                                <textarea name="Descripcion" v-model="descripcion" id="" placeholder="Esta web sirve para ..."></textarea>
                             </div>
     
                         </div>
