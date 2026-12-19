@@ -9,6 +9,8 @@ import { ref } from 'vue';
 
 const web_site = ref()
 
+const user = JSON.parse(localStorage.getItem("User")) ?? ""
+
 const ref_file = ref()
 
 const file_choosen= ref()
@@ -38,7 +40,8 @@ const subirWeb = async () =>{
         if (!inputs.includes(undefined)){
 
             const form = new FormData()
-        
+
+            form.append("user",user)
             form.append("zip",file_choosen.value)
             form.append("nombre",nombre.value)
             form.append("dominio",dominio.value)

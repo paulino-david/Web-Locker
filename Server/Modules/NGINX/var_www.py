@@ -15,14 +15,17 @@ def subir_web(request,user):
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
-    ruta_web= os.path.join(RUTA,nombre)
-    zip.save(ruta_web)
+    ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
+    zip.save(ruta_web_zip)
     # subprocess.run(["scp","-r","{}".format(web),"{}@web-locker:/var/www/{}/".format(user,user)],check=True)
 
-    if not zipfile.is_zipfile(ruta_web):
+    if not zipfile.is_zipfile(ruta_web_zip):
 
-        os.remove(ruta_web)
+        os.remove(ruta_web_zip)
         return False
 
+    else:
+        
+        subprocess.run(["unzip",ruta_web_zip,"-d",])
     return True
 
