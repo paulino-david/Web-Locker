@@ -15,17 +15,30 @@ def subir_web(request,user):
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
+    #Crea el zip
     ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
     zip.save(ruta_web_zip)
+
     # subprocess.run(["scp","-r","{}".format(web),"{}@web-locker:/var/www/{}/".format(user,user)],check=True)
 
     if not zipfile.is_zipfile(ruta_web_zip):
 
+        #Elinina al zip si descubre que el paquete enviado no es un zip
         os.remove(ruta_web_zip)
         return False
 
     else:
+        #Crea la carpeta origna de la web y le da pertenencia al usuario
+        ruta_web_original= os.path.join(RUTA,"{}".format(nombre))
         
-        subprocess.run(["unzip",ruta_web_zip,"-d",])
+        subprocess.run(["mkdir",ruta_web_original],check=True)
+        subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
+
+        #Traslada el contenido del zip a la carpeta origina
+        subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
+
+        #Elimina al zip despues de todo
+        os.remove(ruta_web_zip)
+
     return True
 
