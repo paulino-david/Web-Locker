@@ -31,7 +31,6 @@ import Passwd from "./views/Sesion/passwd.vue";
   backdrop-filter: blur(4px)
 
 
-
 .alerta
   color: black
   display: flex

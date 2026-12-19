@@ -102,16 +102,13 @@ def verificar_code_passwd():
 @app.post("/api/subir_nueva_web")
 def nueva_web():
 
-    perfil = request.form["foto"]
-    nombre = request.form["nombre"]
-    dominio = request.form["dominio"]
-    alias = request.form["alias"]
-    email = request.form["email"]
-    descripcion = request.form["descripcion"]
+    user= request.form["user"]
 
-    print(perfil)
+    if subir_web(request,user):
 
-    return jsonify(data=True),200
+        return jsonify(data=True),200
+
+    return jsonify(data=False), 400
 
 if __name__ =="__main__":
     app.run(host="0.0.0.0",port=8080,debug=True)

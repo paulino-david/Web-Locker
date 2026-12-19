@@ -39,4 +39,7 @@ def user_web_config_sites_available(user,web):
         config.write(web_config)
 
 def user_web_link_sites_enable(web):
+
     subprocess.run(["sudo","ln","-s","/etc/nginx/sites-available/{}".format(web),"/etc/nginx/sites-enable"],check=True)
+
+

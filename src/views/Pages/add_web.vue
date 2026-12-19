@@ -7,11 +7,11 @@ import { mialert } from '@/js/sweetalert.js';
 import { router } from '@/router/index.js'
 import { ref } from 'vue';
 
-const img_perfil = ref("https://d2gg9evh47fn9z.cloudfront.net/800px_COLOURBOX9585966.jpg")
+const web_site = ref()
 
-const ref_perfil = ref()
+const ref_file = ref()
 
-const img_choosed= ref(img_perfil.value)
+const file_choosen= ref()
 const nombre = ref()
 const dominio = ref()
 const alias = ref()
@@ -19,11 +19,11 @@ const email = ref()
 const descripcion = ref()
 
 const onFile = (event:Event) =>{
-
+    
     const file = (event.target as HTMLInputElement).files?.[0] ?? null
-    img_choosed.value = file
-    // console.log(img_choosed.value)
-    img_perfil.value = URL.createObjectURL(file) ?? 'https://d2gg9evh47fn9z.cloudfront.net/800px_COLOURBOX9585966.jpg'
+    console.log(file)
+
+    file_choosen.value= file
 
 }
 
@@ -39,7 +39,7 @@ const subirWeb = async () =>{
 
             const form = new FormData()
         
-            form.append("foto",img_choosed.value)
+            form.append("zip",file_choosen.value)
             form.append("nombre",nombre.value)
             form.append("dominio",dominio.value)
             form.append("alias",alias.value)
@@ -133,14 +133,27 @@ const subirWeb = async () =>{
                 <aside class="info_webs">
     
                     <div class="web_perfil">
-                        <img :src="img_perfil" @click="()=>ref_perfil?.click()" >
+                        <i @click="()=>ref_file?.click()" v-if="!file_choosen" class="fa-solid fa-folder-plus"></i>
+                        <i class="fa-solid fa-folder" @click="()=>ref_file?.click()" v-if="file_choosen"></i>
+                        <!-- <img :src="web_site"  > -->
+
+                        <h3  v-if="file_choosen" >
+                            <samp>
+                                {{ file_choosen.name ?? "" }}
+                            </samp>
+                            <samp class="eliminar" @click="file_choosen=''">
+                                Eliminar
+                            </samp>
+
+                        </h3>
                     </div>
 
-                    <input :style="{display:'none'}" ref="ref_perfil" @change="onFile" type="file" value="" name="" id="" accept="image/*">
+
+                    <input v-show="false" ref="ref_file" @change="onFile" type="file" value="" name="" id="" accept=".zip,application/zip">
 
                     <div class="perfilDown">
                         <h3>
-                            Foto de perfil de la web
+                            Click para seleccionar la carpeta de la web
                         </h3>
                         <button type="button">
                             Guardar
@@ -234,19 +247,40 @@ const subirWeb = async () =>{
             flex-direction: column
             justify-content: flex-start
             align-items: center
-            gap: 2rem
+            // gap: rem
             // background-color: red
 
 
             .web_perfil
                 display: flex
+                flex-direction: column
                 align-items: center
                 justify-content: center
                 height: 15rem
                 width: 15rem
+                gap: 1rem
                 // background-color: red
-                cursor: pointer
-                
+
+
+                h3
+                    display: flex
+                    flex-direction: column
+                    gap: 1rem
+                    justify-content: center
+                    align-items: center
+
+                    samp
+                        font-size: 1.5rem
+
+                .eliminar
+                    color: red
+                    cursor: pointer
+                    font-size: 16px
+
+                i
+                    font-size: 10rem
+                    color: #005A9C
+                    cursor: pointer
                 img
                     width: 100%
                     height: 100%
@@ -262,6 +296,10 @@ const subirWeb = async () =>{
                 justify-content: center
                 align-items: center
                 gap: 1rem
+
+                h3
+                    text-align: center
+                    color: grey
                 // background-color: green
 
             
