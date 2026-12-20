@@ -42,7 +42,7 @@ def subir_web(request,user):
         subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
 
         #Renombrar el fichero
-        subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nombre], check=True)
+        subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),os.path.join(ruta_web_original,nombre)], check=True)
 
         subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
         
