@@ -33,7 +33,7 @@ def subir_web(request,user):
         ruta_web_original= os.path.join(RUTA)
 
         with zipfile.ZipFile(ruta_web_zip) as z:
-            print(z.namelist())
+            print(z.namelist()[0].split("/",1))
             # if len(z.namelist()) != 1:
             #     return "Muchos ficheros dentro"
             
