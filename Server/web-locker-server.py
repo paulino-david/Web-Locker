@@ -7,7 +7,7 @@ from Modules.DB.usuario import add_user,read_user,update_user,delete_user,verify
 from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo, caducar_codigo
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
 
-from Modules.NGINX.etc_nginx import user_add,user_web_config_sites_available,user_web_link_sites_enable
+from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
 from Modules.NGINX.var_www import user_dir_www,subir_web
 
 
@@ -108,6 +108,7 @@ def nueva_web():
     if web:
         user_web_config_sites_available(user,web)
         user_web_link_sites_enable(web)
+        añadir_hosts(web)
 
         return jsonify(data=True),200
 

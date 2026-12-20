@@ -42,4 +42,25 @@ def user_web_link_sites_enable(web):
 
     subprocess.run(["ln","-s","/etc/nginx/sites-available/{}".format(web),"/etc/nginx/sites-enabled"],check=True)
 
+    subprocess.run(["systemctl","reload","nginx"],check=True)
 
+
+
+def añadir_hosts(web):
+    ruta = "/etc/hosts"
+    entrada = "127.0.0.1   {web}.com www.{web}.com".format(web=web)
+
+    with open(ruta) as f:
+        if entrada in f.read():
+            print("La entrada ya existe, no se modifica nada.")
+            return
+
+    # tee -a escribe al final del archivo con permisos de root
+    subprocess.run(
+        ["tee", "-a", ruta],
+        input=f"{entrada}\n",
+        text=True,
+        stdout=subprocess.DEVNULL,  # tee repite la línea por stdout; la ocultamos
+        check=True,
+    )
+    print("Entrada añadida a /etc/hosts.")
