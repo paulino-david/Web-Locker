@@ -25,7 +25,7 @@ def user_web_config_sites_available(user,web):
         index index.html;
         
         location / {{
-        try_files uri$ uri$/ =404;
+        try_files $uri $uri/ =404;
         }};
         
         access_log /var/log/nginx/{web}.access.log;
