@@ -42,9 +42,17 @@ def subir_web(request,user):
         subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
 
         #Renombrar el fichero
-        subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),os.path.join(ruta_web_original,nombre)], check=True)
+        nuevo_renombre = os.path.join(ruta_web_original,nombre)
+        subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nuevo_renombre], check=True)
 
-        subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
+        #Hacerle propietario de la carpeta al usuario
+        subprocess.run(["chown","{}:{}".format(user,user),nuevo_renombre],check=True)
+
+        #Ajustar los permisos
+        subprocess.run(["chmod","644",nuevo_renombre],check=True)
+
+        #Hacerle propietario de la carpeta padre al usuario
+        # subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
         
         #Elimina al zip despues de todo
         os.remove(ruta_web_zip)
