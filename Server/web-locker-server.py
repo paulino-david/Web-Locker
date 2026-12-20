@@ -106,9 +106,9 @@ def nueva_web():
     web = subir_web(request,user)
 
     if web:
-        # user_web_config_sites_available(user,web)
-        # user_web_link_sites_enable(web)
-        # añadir_hosts(web)
+        user_web_config_sites_available(user,web)
+        user_web_link_sites_enable(web)
+        añadir_hosts(web)
 
         return jsonify(data=True),200
 
