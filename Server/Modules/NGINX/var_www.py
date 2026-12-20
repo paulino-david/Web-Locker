@@ -33,25 +33,21 @@ def subir_web(request,user):
         ruta_web_original= os.path.join(RUTA)
 
         with zipfile.ZipFile(ruta_web_zip) as z:
-            print(z.namelist()[0].split("/",1))
-            # if len(z.namelist()) != 1:
-            #     return "Muchos ficheros dentro"
-            
-            # nombre_file_en_zip = z.namelist[0]
-
-    
+            # print(z.namelist()[0].split("/",1))
+            nombre_file_en_zip = z.namelist()[0].split("/",1)[0]
+ 
         # subprocess.run(["mkdir",ruta_web_original],check=True)
 
-        #Traslada el contenido del zip a la carpeta origina
-        # subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
+        # Traslada el contenido del zip a la carpeta origina
+        subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
 
-        # #Renombrar el fichero
-        # subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nombre])
+        #Renombrar el fichero
+        subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nombre], check=True)
 
-        # subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
+        subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
         
-        # #Elimina al zip despues de todo
-        # os.remove(ruta_web_zip)
+        #Elimina al zip despues de todo
+        os.remove(ruta_web_zip)
 
     return nombre
 
