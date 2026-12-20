@@ -21,7 +21,7 @@ def user_web_config_sites_available(user,web):
         listen 80;
         server_name {web}.com www.{web}.com;
         
-        root /var/www/{user}/;
+        root /var/www/{user}/{web};
         index index.html;
         
         location / {{
