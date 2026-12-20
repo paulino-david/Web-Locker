@@ -29,9 +29,9 @@ def subir_web(request,user):
 
     else:
         #Crea la carpeta origna de la web y le da pertenencia al usuario
-        ruta_web_original= os.path.join(RUTA,"{}".format(nombre))
+        ruta_web_original= os.path.join(RUTA)
         
-        subprocess.run(["mkdir",ruta_web_original],check=True)
+        # subprocess.run(["mkdir",ruta_web_original],check=True)
         subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
 
         #Traslada el contenido del zip a la carpeta origina
