@@ -108,7 +108,7 @@ def nueva_web():
     if web:
         user_web_config_sites_available(user,web,dominio)
         user_web_link_sites_enable(web)
-        añadir_hosts(web)
+        añadir_hosts(dominio)
 
         return jsonify(data=True),200
 
