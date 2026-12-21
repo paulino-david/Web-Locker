@@ -17,21 +17,21 @@ def user_add(user,passwd):
 def user_web_config_sites_available(user,web):
 
     web_config = """
-    server{{
-        listen 80;
-        server_name {web}.com www.{web}.com;
-        
-        root /var/www/{user}/{web};
-        index index.html;
-        
-        location / {{
-        try_files $uri $uri/ =404;
-        }}
-        
-        access_log /var/log/nginx/{web}.access.log;
-        error_log /var/log/nginx/{web}.error.log;
-
+server{{
+    listen 80;
+    server_name {web}.com www.{web}.com;
+    
+    root /var/www/{user}/{web};
+    index index.html;
+    
+    location / {{
+    try_files $uri $uri/ =404;
     }}
+    
+    access_log /var/log/nginx/{web}.access.log;
+    error_log /var/log/nginx/{web}.error.log;
+
+}}
     """.format(web=web,user=user)
 
     with open("/etc/nginx/sites-available/{}".format(web),"w") as config:
