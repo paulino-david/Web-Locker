@@ -46,9 +46,9 @@ def user_web_link_sites_enable(web):
 
 
 
-def añadir_hosts(web):
+def añadir_hosts(dominio):
     ruta = "/etc/hosts"
-    entrada = "127.0.1.1   {web}.com www.{web}.com".format(web=web)
+    entrada = "127.0.1.1   {dominio}.com www.{dominio}.com".format(dominio=dominio)
 
     with open(ruta) as f:
         if entrada in f.read():
