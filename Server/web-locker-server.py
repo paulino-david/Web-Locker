@@ -103,10 +103,10 @@ def verificar_code_passwd():
 def nueva_web():
 
     user= request.form["user"]
-    web = subir_web(request,user)
+    web,dominio = subir_web(request,user)
 
     if web:
-        user_web_config_sites_available(user,web)
+        user_web_config_sites_available(user,web,dominio)
         user_web_link_sites_enable(web)
         añadir_hosts(web)
 

@@ -14,12 +14,12 @@ def user_add(user,passwd):
 # def user_dir_sites_available(user):
 #     subprocess.run(["sudo","mkdir","/etc/nginx/sites-available/{}".format(user)],check=True)
 
-def user_web_config_sites_available(user,web):
+def user_web_config_sites_available(user,web,domain):
 
     web_config = """
 server{{
     listen 80;
-    server_name {web}.com www.{web}.com;
+    server_name {domain} www.{domain};
     
     root /var/www/{user}/{web};
     index index.html;
@@ -32,7 +32,7 @@ server{{
     error_log /var/log/nginx/{web}.error.log;
 
 }}
-    """.format(web=web,user=user)
+    """.format(web=web,user=user,domain=domain)
 
     with open("/etc/nginx/sites-available/{}".format(web),"w") as config:
 

@@ -50,15 +50,12 @@ def subir_web(request,user):
 
         #Ajustar los permisos
         subprocess.run(["chmod","755",nuevo_renombre],check=True)
-        subprocess.run(["find","/var/www/PAULINO/Gua-Shop","-type","d","-exec","chmod","755","{}", "+"],check=True)
-        subprocess.run(["find","/var/www/PAULINO/Gua-Shop","-type","f","-exec","chmod","644","{}", "+"],check=True)
+        subprocess.run(["find",nuevo_renombre,"-type","d","-exec","chmod","755","{}", "+"],check=True)
+        subprocess.run(["find",nuevo_renombre,"-type","f","-exec","chmod","644","{}", "+"],check=True)
 
 
-        #Hacerle propietario de la carpeta padre al usuario
-        # subprocess.run(["chown","{}:{}".format(user,user),ruta_web_original],check=True)
-        
         #Elimina al zip despues de todo
         os.remove(ruta_web_zip)
 
-    return nombre
+    return nombre,dominio
 
