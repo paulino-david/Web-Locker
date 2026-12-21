@@ -38,12 +38,13 @@ def subir_web(request,user):
  
         # subprocess.run(["mkdir",ruta_web_original],check=True)
 
-        # Traslada el contenido del zip a la carpeta origina
+        # Traslada el contenido del zip a la carpeta ./
         subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
 
         #Renombrar el fichero
         nuevo_renombre = os.path.join(ruta_web_original,nombre)
-        subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nuevo_renombre], check=True)
+        if not os.path.exists(nuevo_renombre):
+            subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nuevo_renombre], check=True)
 
         #Hacerle propietario de la carpeta al usuario
         subprocess.run(["chown","{}:{}".format(user,user),nuevo_renombre],check=True)
