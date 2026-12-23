@@ -67,3 +67,22 @@ def leer_webs(request,user):
 
     return webs
 
+def eliminar_web(request,user,web):
+
+    try:
+        #Desenlazar
+        subprocess.run(["unlink","/etc/nginx/sites-available/{web}".format(web=web),"/etc/nginx/sites-enabled"])
+
+        #Eliminar el available
+        subprocess.run(["rm","-rf","/etc/nginx/sites-available/{web}".format(web=web)])
+
+        #Eliminar la carpeta de la web
+        subprocess.run(["rm","-rf","/var/www/{user}/{web}".format(user=user,web=web)])
+
+        return True
+
+    except:
+        return "Error"
+
+    return
+

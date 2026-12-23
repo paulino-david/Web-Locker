@@ -8,7 +8,7 @@ from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo,
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
 
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
-from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs
+from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web
 
 
 app = Flask("__main__")
@@ -121,6 +121,21 @@ def leer_web():
     webs=leer_webs(request,user)
 
     return jsonify(data=True,webs=webs),200
+
+@app.post("/api/eliminar_web")
+def eliminar_webs():
+
+    user= request.form["user"]
+    web = request.form["web"]
+
+    if not eliminar_web(request,user,web):
+
+        return jsonify(data=False,respuesta="Web no elimindada con exito")
+    
+    return jsonify(data=True,respuesta="Web elimindada con exito")
+
+    
+
 
 if __name__ =="__main__":
     app.run(host="0.0.0.0",port=8080,debug=True)
