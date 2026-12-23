@@ -3,6 +3,19 @@ import Header from '@/Components/header.vue';
 import Mini_menu from '@/Components/mini_menu.vue';
 import Tarjeta from '@/Components/tarjeta.vue';
 
+const user = JSON.parse(localStorage.getItem("User")) ?? ""
+
+const leer_webs = async () =>{
+
+    const formData = new FormData()
+    formData.append("user",user)
+
+    const axxios = axios.create({baseURL:"/api/"})
+    const api = await axxios.post("leer_webs",formData)
+}
+
+leer_webs()
+
 </script>
 
 <script setup>

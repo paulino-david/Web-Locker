@@ -8,7 +8,7 @@ from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo,
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
 
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
-from Modules.NGINX.var_www import user_dir_www,subir_web
+from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs
 
 
 app = Flask("__main__")
@@ -113,6 +113,14 @@ def nueva_web():
         return jsonify(data=True),200
 
     return jsonify(data=False), 400
+
+@app.get("/api/leer_webs")
+def leer_web():
+
+    user= request.form["user"]
+    leer_webs(request,user)
+
+    return jsonify(data=True),200
 
 if __name__ =="__main__":
     app.run(host="0.0.0.0",port=8080,debug=True)
