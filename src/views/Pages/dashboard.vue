@@ -2,12 +2,12 @@
 import Header from '@/Components/header.vue';
 import Mini_menu from '@/Components/mini_menu.vue';
 import Tarjeta from '@/Components/tarjeta.vue';
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
 const webs = ref([])
 
-const leer_webs = async () =>{
+onMounted( async () =>{
 
     const formData = new FormData()
     formData.append("user",user)
@@ -17,9 +17,11 @@ const leer_webs = async () =>{
 
     webs.value = await api.data.webs
     console.log(webs.value)
-}
+})
 
-leer_webs()
+
+
+// leer_webs()
 
 </script>
 
@@ -41,7 +43,7 @@ leer_webs()
 
                 <section class="seccion_webs">
                     
-                    <Tarjeta :nombre=nombre v-for="nombre in webs"></Tarjeta>
+                    <Tarjeta :webs="webs" :nombre=nombre v-for="nombre in webs"></Tarjeta>
 
                 </section>
             </div>

@@ -3,8 +3,24 @@ import { popup } from '@/js/popup';
 
 defineProps({
     nombre:{type:String},
+    webs:{type:Array},
     estado: {default: ""}
 })
+
+const user = JSON.parse(localStorage.getItem("User")) ?? ""
+
+const eliminar_web = async (nombre,webs) =>{
+
+    const formData = new FormData()
+    formData.append("user",user)
+    formData.append("web",nombre)
+
+    const axxios = axios.create({baseURL:"/api/"})
+    const api = await axxios.post("eliminar_web",formData)
+
+    webs.value = await api.data.webs
+    console.log(webs.value)
+}
 
 </script>
 <template>
@@ -25,7 +41,7 @@ defineProps({
             </div>
 
                 <div class="btns">
-                    <button type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web','¿Seguro quiere borrar esta web?','borrar')" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
+                    <button @click="()=>eliminar_web(nombre,webs)" type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web','¿Seguro quiere borrar esta web?','borrar')" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
                 </div>
 
         </div>
