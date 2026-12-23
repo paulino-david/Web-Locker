@@ -12,8 +12,8 @@ export default defineConfig({
   ],
   server:{
     proxy:{
-      // "/api":"http://192.168.1.200:8080"
-      "/api":"http://172.20.10.5:8080"
+      "/api":"http://192.168.1.200:8080"
+      // "/api":"http://172.20.10.5:8080"
 
     }
   },

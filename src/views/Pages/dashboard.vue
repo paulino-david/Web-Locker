@@ -2,8 +2,10 @@
 import Header from '@/Components/header.vue';
 import Mini_menu from '@/Components/mini_menu.vue';
 import Tarjeta from '@/Components/tarjeta.vue';
+import { ref } from 'vue';
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
+const webs = ref([])
 
 const leer_webs = async () =>{
 
@@ -13,8 +15,8 @@ const leer_webs = async () =>{
     const axxios = axios.create({baseURL:"/api/"})
     const api = await axxios.post("leer_webs",formData)
 
-    const datos = await api.data
-    console.log(datos)
+    webs.value = await api.data.webs
+    console.log(webs.value)
 }
 
 leer_webs()
@@ -38,12 +40,8 @@ leer_webs()
                 </h2>
 
                 <section class="seccion_webs">
-
-                    <Tarjeta></Tarjeta>
-                    <Tarjeta></Tarjeta>
-                    <Tarjeta></Tarjeta>
-                    <Tarjeta></Tarjeta>
-
+                    
+                    <Tarjeta :nombre=nombre v-for="nombre in webs"></Tarjeta>
 
                 </section>
             </div>

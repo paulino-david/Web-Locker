@@ -1,7 +1,12 @@
-    <script setup >
-    import { popup } from '@/js/popup';
+<script setup >
+import { popup } from '@/js/popup';
 
-    </script>
+defineProps({
+    nombre:{type:String},
+    estado: {default: ""}
+})
+
+</script>
 <template>
     <div class="tarjeta">
         <div class="img-status">
@@ -16,7 +21,7 @@
         </div>
         <div class="nombre-btns">
             <div>
-                <strong>Nombre</strong>
+                <strong>{{ nombre }}</strong>
             </div>
 
                 <div class="btns">
