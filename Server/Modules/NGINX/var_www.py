@@ -62,7 +62,7 @@ def subir_web(request,user):
 
 def leer_webs(request,user):
 
-    respuesta = subprocess.run(["ls","/var/www{}".format(user)],check=True,capture_output=True,text=True)
+    respuesta = subprocess.run(["ls","/var/www/{}".format(user)],check=True,capture_output=True,text=True)
     webs = respuesta[:len(respuesta)-2]
 
     print(webs)
