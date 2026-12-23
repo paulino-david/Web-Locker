@@ -2,10 +2,11 @@
 import Header from '@/Components/header.vue';
 import Mini_menu from '@/Components/mini_menu.vue';
 import Tarjeta from '@/Components/tarjeta.vue';
+import { reloaded_web } from '@/js/popup';
 import { onMounted, ref } from 'vue';
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
-const webs = ref([])
+const webs = ref([reloaded_web])
 
 onMounted( async () =>{
 
@@ -43,7 +44,7 @@ onMounted( async () =>{
 
                 <section class="seccion_webs">
                     
-                    <Tarjeta :webs="webs" :nombre=nombre v-for="nombre in webs"></Tarjeta>
+                    <Tarjeta :webs="Array.from(webs)" :nombre=nombre v-for="nombre in webs"></Tarjeta>
 
                 </section>
             </div>

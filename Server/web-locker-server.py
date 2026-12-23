@@ -132,7 +132,7 @@ def eliminar_webs():
 
         return jsonify(data=False,respuesta="Web no elimindada con exito")
     
-    return jsonify(data=True,respuesta="Web elimindada con exito")
+    return jsonify(data=True,respuesta="Web elimindada con exito",webs=web)
 
     
 
