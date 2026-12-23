@@ -114,7 +114,7 @@ def nueva_web():
 
     return jsonify(data=False), 400
 
-@app.get("/api/leer_webs")
+@app.post("/api/leer_webs")
 def leer_web():
 
     user= request.form["user"]
