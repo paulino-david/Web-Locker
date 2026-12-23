@@ -118,9 +118,9 @@ def nueva_web():
 def leer_web():
 
     user= request.form["user"]
-    leer_webs(request,user)
+    webs=leer_webs(request,user)
 
-    return jsonify(data=True),200
+    return jsonify(data=True,webs=webs),200
 
 if __name__ =="__main__":
     app.run(host="0.0.0.0",port=8080,debug=True)

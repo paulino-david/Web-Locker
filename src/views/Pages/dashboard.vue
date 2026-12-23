@@ -12,6 +12,9 @@ const leer_webs = async () =>{
 
     const axxios = axios.create({baseURL:"/api/"})
     const api = await axxios.post("leer_webs",formData)
+
+    const datos = await api.data
+    console.log(datos)
 }
 
 leer_webs()
