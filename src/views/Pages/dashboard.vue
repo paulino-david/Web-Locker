@@ -2,22 +2,25 @@
 import Header from '@/Components/header.vue';
 import Mini_menu from '@/Components/mini_menu.vue';
 import Tarjeta from '@/Components/tarjeta.vue';
-import { reloaded_web } from '@/js/popup';
 import { onMounted, ref } from 'vue';
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
-const webs = ref([reloaded_web])
+const webs = ref([])
 
-onMounted( async () =>{
-
+const leer_webs = async () =>{
     const formData = new FormData()
     formData.append("user",user)
-
+    
     const axxios = axios.create({baseURL:"/api/"})
     const api = await axxios.post("leer_webs",formData)
-
+    
     webs.value = await api.data.webs
     console.log(webs.value)
+
+}
+
+onMounted( async () =>{
+    await leer_webs()
 })
 
 

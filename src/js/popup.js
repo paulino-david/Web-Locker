@@ -1,6 +1,4 @@
 
-export let reloaded_web = []
-
 export const popup = (titulo, texto, icono, eliminar) => {
     return Swal.fire({
         title: titulo,
@@ -35,8 +33,8 @@ export const popup = (titulo, texto, icono, eliminar) => {
                 const axxios = axios.create({ baseURL: "/api/" })
                 const api = await axxios.post("eliminar_web", formData)
 
-                reloaded_web = await api.data.webs
-                // console.log(webs.value)
+                webs = await api.data.webs
+                console.log(webs)
             }
 
         }
