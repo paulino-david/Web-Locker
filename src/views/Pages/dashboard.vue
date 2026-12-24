@@ -47,7 +47,7 @@ onMounted( async () =>{
 
                 <section class="seccion_webs">
                     
-                    <Tarjeta :webs="Array.from(webs)" :nombre=nombre v-for="nombre in webs"></Tarjeta>
+                    <Tarjeta :webs="Array.from(webs)" :nombre=nombre v-for="nombre in webs" :reload="leer_webs"></Tarjeta>
 
                 </section>
             </div>

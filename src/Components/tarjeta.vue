@@ -4,6 +4,7 @@ import { popup } from '@/js/popup';
 defineProps({
     nombre:{type:String},
     webs:{type:Array},
+    reload:{type:Function},
     estado: {default: ""}
 })
 
@@ -27,7 +28,7 @@ defineProps({
             </div>
 
                 <div class="btns">
-                    <button  type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web','¿Seguro quiere borrar esta web?','borrar',{nombre,webs})" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
+                    <button  type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web','¿Seguro quiere borrar esta web?','borrar',{nombre,webs,reload})" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
                 </div>
 
         </div>

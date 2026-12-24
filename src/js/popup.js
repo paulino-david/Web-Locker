@@ -21,7 +21,7 @@ export const popup = (titulo, texto, icono, eliminar) => {
             const user = JSON.parse(localStorage.getItem("User")) ?? ""
             if (eliminar){
 
-                let {nombre,webs} = eliminar
+                let {nombre,webs,reload} = eliminar
 
                 console.log(nombre)
                 console.log(webs)
@@ -34,7 +34,9 @@ export const popup = (titulo, texto, icono, eliminar) => {
                 const api = await axxios.post("eliminar_web", formData)
 
                 webs = await api.data.webs
+                reload()
                 console.log(webs)
+                
             }
 
         }

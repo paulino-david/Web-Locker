@@ -71,7 +71,7 @@ def eliminar_web(request,user,web):
 
     try:
         #Desenlazar
-        subprocess.run(["unlink","/etc/nginx/sites-available/{web}".format(web=web),"/etc/nginx/sites-enabled"])
+        subprocess.run(["unlink","-s","/etc/nginx/sites-available/{web}".format(web=web),"/etc/nginx/sites-enabled"])
 
         #Eliminar el available
         subprocess.run(["rm","-rf","/etc/nginx/sites-available/{web}".format(web=web)])
