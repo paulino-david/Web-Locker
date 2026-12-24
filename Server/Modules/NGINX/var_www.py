@@ -66,10 +66,15 @@ def subir_web(request,user):
 
 def leer_webs(request,user):
 
-    respuesta = subprocess.run(["ls","/var/www/{}".format(user)],check=True,capture_output=True,text=True)
-    webs = respuesta.stdout.split("\n")
+    user_webs = subprocess.run(["ls","/var/www/{}".format(user)],check=True,capture_output=True,text=True)
+    webs = user_webs.stdout.split("\n")
 
-    return webs[:len(webs)-1]
+    webs_enabled = subprocess.run(["ls","/etc/nginx/sites-enabled/".format(user)],check=True,capture_output=True,text=True)
+    enabled = webs_enabled.stdout.split("\n")
+
+
+
+    return [{"web": web,"estado": True if web in enabled else False} for web in webs[:len(webs)-1]]
 
 def eliminar_web(request,user,web):
 
