@@ -10,12 +10,12 @@ const webs = ref([])
 const leer_webs = async () =>{
     const formData = new FormData()
     formData.append("user",user)
-    
+
     const axxios = axios.create({baseURL:"/api/"})
     const api = await axxios.post("leer_webs",formData)
-    
+
     webs.value = await api.data.webs
-    console.log(webs.value)
+    console.log(Array.from(webs.value))
 
 }
 
@@ -46,8 +46,8 @@ onMounted( async () =>{
                 </h2>
 
                 <section class="seccion_webs">
-                    
-                    <Tarjeta :webs="Array.from(webs)" :nombre=nombre v-for="nombre in webs" :reload="leer_webs"></Tarjeta>
+
+                    <Tarjeta :estado="web.estado" :webs="Array.from(webs)" :nombre=web.web v-for="web in Array.from(webs)" :reload="leer_webs"></Tarjeta>
 
                 </section>
             </div>
@@ -121,7 +121,7 @@ onMounted( async () =>{
         display: flex
         gap: 30px
         padding: 1rem
-        
+
         .mis_webs
             display: flex
             flex-direction: column
@@ -132,7 +132,7 @@ onMounted( async () =>{
             height: 100%
             width: 100%
             display: grid
-            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) 
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr))
             gap: 1rem
             justify-items: center
             overflow-y: auto
@@ -171,7 +171,7 @@ onMounted( async () =>{
 
                 .mas_info
                     padding: 1rem .5rem
-                    
+
                     background-color: rgba(0, 0, 0, 0.10)
                     border-radius: 10px
                     display: flex
@@ -189,7 +189,7 @@ onMounted( async () =>{
                             padding: .3rem
                             border-radius: .5rem
 
-        
+
 @media only screen and (max-width: 480px)
     .info_webs
         display: none

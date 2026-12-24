@@ -14,17 +14,27 @@ console.log(origen)
 </script>
 
 <template>
-    <div class="menu-btns">
-        <div v-show="menu" class="perfil menu animate__animated animate__slideInUp">
-            <img src="../../img/Perfil_pro.jpeg" alt="Perfil del usuario">
-        </div>
-        <button  :style="{display: origen=='Dashboard'?'none':'flex'}" @click="()=> router.push({name:'Nueva web',query:{origin:'Dashboard'}})" v-show="menu" class="menu animate__animated animate__slideInUp ">
-            <i class="fa-solid fa-plus"></i>
-        </button>
-        <button class="menu" @click="menu=!menu">
-            <i :class="menu?'fa-solid fa-xmark':'fa-solid fa-bars-staggered'"></i>
-        </button>
+  <div class="menu-btns">
+    <div v-show="menu" class="perfil menu animate__animated animate__slideInUp">
+      <img src="../../img/Perfil_pro.jpeg" alt="Perfil del usuario">
     </div>
+
+    <button :style="{ display: origen == 'Dashboard' ? 'none' : 'flex' }"
+      @click="() => router.push({ name: 'Nueva web', query: { origin: 'Dashboard' } })" v-show="menu"
+      class="menu animate__animated animate__slideInUp ">
+      <i class="fa-solid fa-plus"></i>
+    </button>
+
+    <button :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'14rem',backgroundColor: '#cb0d0d4d',color:'red' }"
+      @click="() => router.push({ name: 'Login' })" v-show="menu"
+      class="menu animate__animated animate__slideInUp ">
+      <i class="fa-solid fa-right-from-bracket" :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'1.3rem' }"></i>
+      <!-- <i  class="fa-solid fa-person-walking-arrow-right" :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'1.3rem' }"></i> -->
+    </button>
+    <button class="menu" @click="menu = !menu">
+      <i :class="menu ? 'fa-solid fa-xmark' : 'fa-solid fa-bars-staggered'"></i>
+    </button>
+  </div>
 </template>
 
 <style lang="sass">
@@ -37,10 +47,10 @@ console.log(origen)
     bottom: 0
     right: 0
     gap: 1rem
-    margin-right: 1rem 
-    
+    margin-right: 1rem
 
-    
+
+
     .menu
         width: 4rem
         height: 4rem

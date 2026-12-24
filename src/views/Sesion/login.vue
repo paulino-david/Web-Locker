@@ -4,6 +4,8 @@ import logo from '@/Components/logo.vue'
 import { mialert } from '@/js/sweetalert.js'
 import router from '@/router'
 
+localStorage.setItem("User",JSON.stringify(""))
+
 const contraseña = ref("")
 const usuario = ref("")
 
@@ -25,6 +27,7 @@ const log_in = async () => {
             console.log(axxios.data.datos)
 
             mialert("Login con exito", "", "success", "top", false, true, true)
+            localStorage.setItem("User",JSON.stringify(usuario.value))
 
             setTimeout(()=>{
                 router.push({name:"Dashboard"})
@@ -33,6 +36,9 @@ const log_in = async () => {
         catch (e) {
             if (e.status == 401) {
                 mialert("Usuario o contraseña incorrecta", "", "error", "top", false, true, true)
+            }
+            else if (e.status == 400){
+                mialert("Datos no validos", "", "error", "top", false, true, true)
             }
             console.log(e.status,e.code)
         }
@@ -105,7 +111,7 @@ fieldset
         gap: 1.5rem
         width: 80%
         border-color: #0b040447
-        
+
         .input
             display: flex
             gap: 10px
@@ -133,7 +139,7 @@ fieldset
                 border: 2px solid #8080804f
                 transition: 2s
 
-    
+
 
 // ul
 //     list-style: none
@@ -150,7 +156,7 @@ fieldset
 
 // .checked
 //     color: green
-//     transition: .8s 
+//     transition: .8s
 
 @media only screen and (max-width: 500px)
     form

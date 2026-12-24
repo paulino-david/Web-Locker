@@ -5,7 +5,7 @@ defineProps({
     nombre:{type:String},
     webs:{type:Array},
     reload:{type:Function},
-    estado: {default: ""}
+    estado: {type:Boolean}
 })
 
 
@@ -17,8 +17,11 @@ defineProps({
                 <img src="https://images.rawpixel.com/image_png_social_square/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvdjkzNC1udW5ueS0xNC5wbmc.png?s=-htRGYRwxBXUzl2aOIDwkm2SayRoMExh5qYbbRrCZbo" alt="imagen de web">
             </div>
             <div class="status">
-                <h3>
-                    Estado
+                <h3 v-show="estado">
+                    Subida
+                </h3>
+                <h3 v-show="!estado" class="no-subida">
+                    No subida
                 </h3>
             </div>
         </div>
@@ -28,7 +31,7 @@ defineProps({
             </div>
 
                 <div class="btns">
-                    <button  type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web','¿Seguro quiere borrar esta web?','borrar',{nombre,webs,reload})" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
+                    <button  type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web',`¿Seguro quiere borrar la web ${nombre}?`,'borrar',{nombre,reload})" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
                 </div>
 
         </div>
@@ -56,6 +59,7 @@ defineProps({
         justify-content: center
         width: 100%
         align-items: center
+        gap: 1rem
 
     .img
         width: 60%
@@ -77,6 +81,9 @@ defineProps({
             color: rgba(0, 145, 145, 0.8)
             // text-align: right
 
+        .no-subida
+          color: red
+          background-color: #cb0d0d4d
 
     .nombre-btns
         width: 100%
@@ -101,7 +108,8 @@ defineProps({
     .tarjeta
         display: flex
         flex-direction: row
-        height: auto
+        max-height: 10rem
+
         width: 100%
 
         .nombre-btns
