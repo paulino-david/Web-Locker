@@ -10,6 +10,7 @@ from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_pa
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
 from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web
 
+from Modules.Functions.control_rutas import ruta_relacional
 
 app = Flask("__main__")
 CORS(app,origins=["http://{}/".format(os.getenv("HOST"))])
@@ -29,9 +30,19 @@ def login():
     # print(request.form["passwd"])
     user = request.form["user"]
     passwd = request.form["passwd"]
-    if read_user(cursor,user,passwd):
-        return jsonify(datos="Login con exito",icon="success"), 200
-    return jsonify(datos="Usuario o contraseña incorrecta",icon="error"), 401
+
+    try:
+
+        if ruta_relacional([user,passwd]):
+            raise PermissionError("Datos no validos")
+
+        if read_user(cursor,user,passwd):
+            return jsonify(datos="Login con exito",icon="success"), 200
+        return jsonify(datos="Usuario o contraseña incorrecta",icon="error"), 401
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"),400
+
 
 @app.post("/api/Register")
 def register():
@@ -40,87 +51,148 @@ def register():
     email = request.form["email"]
 
     try:
-        add_user(cursor,conn,user,passwd,email)
-    except mysql.connector.errors.IntegrityError:
-        #conn.rollback() #Para deshacer toda la transaccion actual y empezar de nuevo
-        return jsonify(datos="Usuario ya existente"), 401
+        if ruta_relacional([user,passwd,email]):
+            raise PermissionError("Datos no validos")
+
+        try:
+            add_user(cursor,conn,user,passwd,email)
+        except mysql.connector.errors.IntegrityError:
+            #conn.rollback() #Para deshacer toda la transaccion actual y empezar de nuevo
+            return jsonify(datos="Usuario ya existente"), 401
+        
+        generar_codigo_verf(cursor,conn,user)
+        return jsonify(datos="Done"), 201
     
-    generar_codigo_verf(cursor,conn,user)
-    return jsonify(datos="Done"), 201
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"),400
+
 
 @app.post("/api/regenerar_codigo_de_verificacion")
 def regenerar_codigo_de_verificacion():
     user= request.form["user"]
+
     try:
-        generar_codigo_verf(cursor,conn,user)
-        return jsonify(datos="Nuevo codigo generado"), 201
-    except mysql.connector.errors.IntegrityError:
-        return jsonify(datos="Regenerando.."),201
+        if ruta_relacional([user]):
+            raise PermissionError("Datos no validos")
+
+        try:
+            generar_codigo_verf(cursor,conn,user)
+            return jsonify(datos="Nuevo codigo generado"), 201
+        except mysql.connector.errors.IntegrityError:
+            return jsonify(datos="Regenerando.."),201
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"),400
+
 
 @app.post("/api/register/verificar_codigo")
 def verificar_code_register():
     user = request.form["user"]
     code = request.form["code"]
 
-    verificacion = verificar_codigo(cursor,conn,user,code)
-    
-    if verificacion:
-        id_CV, passwd = verificacion
-        user_add(user,passwd)
-        user_dir_www(user)
-        caducar_codigo(cursor,conn,user,code)
+    try:
+        if ruta_relacional([user,code]):
+            raise PermissionError("Datos no validos")
 
-        return jsonify(datos=True,icon="success"), 200
-    
-    return jsonify(datos=False,icono="error"), 401
+        verificacion = verificar_codigo(cursor,conn,user,code)
+        
+        if verificacion:
+            id_CV, passwd = verificacion
+            user_add(user,passwd)
+            user_dir_www(user)
+            caducar_codigo(cursor,conn,user,code)
+
+            return jsonify(datos=True,icon="success"), 200
+        
+        return jsonify(datos=False,icono="error"), 401
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"),400
+        
 
 @app.post("/api/new-passwd")
 def contrasena_temporal():
     user= request.form["user"]
     code = request.form["passwd"]
 
-    if verify_user(cursor,user):
-        add_passwd_temp(cursor,conn,code,user)
-        generar_codigo_verf(cursor,conn,user)
-        return jsonify(datos=True,icon="success"), 200
-    
-    return jsonify(datos=False,icon="error"), 404
+    try:
+        if ruta_relacional([user,code]):
+            raise PermissionError("Datos no validos")
+
+        if verify_user(cursor,user):
+            add_passwd_temp(cursor,conn,code,user)
+            generar_codigo_verf(cursor,conn,user)
+            return jsonify(datos=True,icon="success"), 200
+        
+        return jsonify(datos=False,icon="error"), 404
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"),400
+
 
 @app.post("/api/new-passwd/verificar_codigo")
 def verificar_code_passwd():
     user = request.form["user"]
     code = request.form["code"]
-    
-    if verificar_codigo(cursor,conn,user,code):
-        passwd=confirmar_registro_passwd(cursor,conn,user)
-        update_user(cursor,conn,user,{"contrasena":passwd})
-        return jsonify(datos=True,icon="success"), 200
-    
-    return jsonify(datos=False,icono="error"), 401
+
+    try:
+        if ruta_relacional([user,code]):
+            raise PermissionError("Datos no validos")
+        
+        if verificar_codigo(cursor,conn,user,code):
+            passwd=confirmar_registro_passwd(cursor,conn,user)
+            update_user(cursor,conn,user,{"contrasena":passwd})
+            return jsonify(datos=True,icon="success"), 200
+        
+        return jsonify(datos=False,icono="error"), 401
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"),400
+
 
 
 @app.post("/api/subir_nueva_web")
 def nueva_web():
 
     user= request.form["user"]
-    web,dominio = subir_web(request,user)
 
-    if web:
-        user_web_config_sites_available(user,web,dominio)
-        user_web_link_sites_enable(web)
-        añadir_hosts(dominio)
+    try:
+        if ruta_relacional([user]):
+            raise PermissionError("Datos no validos")
+        
+        web,dominio = subir_web(request,user)
 
-        return jsonify(data=True),200
+        if web:
+            user_web_config_sites_available(user,web,dominio)
+            user_web_link_sites_enable(web)
+            añadir_hosts(dominio)
 
-    return jsonify(data=False), 400
+            return jsonify(data=True),200
 
+        return jsonify(data=False), 400
+    
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"), 400
+
+    except ValueError:
+        return jsonify(data="Datos no validos",icono="error"), 400
+        
 @app.post("/api/leer_webs")
 def leer_web():
 
     user= request.form["user"]
-    webs=leer_webs(request,user)
 
-    return jsonify(data=True,webs=webs),200
+    try:
+        if ruta_relacional([user]):
+            raise PermissionError("Datos no validos")
+        
+        webs=leer_webs(request,user)
+
+        return jsonify(data=True,webs=webs),200
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"), 400
+
 
 @app.post("/api/eliminar_web")
 def eliminar_webs():
@@ -128,13 +200,19 @@ def eliminar_webs():
     user= request.form["user"]
     web = request.form["web"]
 
-    if not eliminar_web(request,user,web):
+    try:
+        if ruta_relacional([user]):
+            raise PermissionError("Datos no validos")
+        
+        if not eliminar_web(request,user,web):
 
-        return jsonify(data=False,respuesta="Web no elimindada con exito")
-    
-    return jsonify(data=True,respuesta="Web elimindada con exito",webs=web)
+            return jsonify(data=False,respuesta="Web no elimindada con exito")
+        
+        return jsonify(data=True,respuesta="Web elimindada con exito",webs=web)
 
-    
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"), 400
+
 
 
 if __name__ =="__main__":

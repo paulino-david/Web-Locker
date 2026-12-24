@@ -1,4 +1,5 @@
 import subprocess,os,zipfile
+from Modules.Functions.control_rutas import ruta_relacional
 
 def user_dir_www(user):
     subprocess.run(["sudo","mkdir","/var/www/{}".format(user)],check=True)
@@ -15,6 +16,9 @@ def subir_web(request,user):
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
+    if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
+        raise PermissionError("Datos no validos")
+
     #Crea el zip
     ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
     zip.save(ruta_web_zip)
@@ -25,7 +29,7 @@ def subir_web(request,user):
 
         #Elinina al zip si descubre que el paquete enviado no es un zip
         os.remove(ruta_web_zip)
-        return False
+        raise ValueError("Fallo de documento")
 
     else:
 
