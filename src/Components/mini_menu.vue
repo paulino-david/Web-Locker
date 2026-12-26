@@ -3,6 +3,7 @@
 import { ref } from 'vue';
 import { router } from '@/router/index.js'
 import { useRoute } from 'vue-router';
+import { logOut_popout } from '@/js/popup';
 
 
 const menu = ref(false)
@@ -26,7 +27,7 @@ console.log(origen)
     </button>
 
     <button :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'14rem',backgroundColor: '#cb0d0d4d',color:'red' }"
-      @click="() => router.push({ name: 'Login' })" v-show="menu"
+      @click="() => logOut_popout()" v-show="menu"
       class="menu animate__animated animate__slideInUp ">
       <i class="fa-solid fa-right-from-bracket" :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'1.3rem' }"></i>
       <!-- <i  class="fa-solid fa-person-walking-arrow-right" :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'1.3rem' }"></i> -->
