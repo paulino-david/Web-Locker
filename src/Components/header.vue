@@ -1,9 +1,10 @@
 <script setup>
+import { logOut_popout } from '@/js/popup';
 import { router } from '@/router/index.js';
 
 defineProps({
-    buscar:{type:Boolean,default:true},
-    new_web:{type:Boolean,default:true}
+    buscar: { type: Boolean, default: true },
+    new_web: { type: Boolean, default: true }
 })
 
 
@@ -17,7 +18,7 @@ defineProps({
         <div class="input-select" v-show="buscar">
             <div class="input">
                 <input type="search" placeholder="Buscar web" class="buscar">
-            <i class="fa-solid fa-magnifying-glass"></i>
+                <i class="fa-solid fa-magnifying-glass"></i>
             </div>
             <div class="select">
                 <select name="" id="">
@@ -26,8 +27,15 @@ defineProps({
             </div>
         </div>
         <div class="add-web-btn">
-            <button v-show="new_web" @click="()=> router.push({name:'Nueva web'})">
+            <button v-show="new_web" @click="() => router.push({ name: 'Nueva web' })">
                 Añadir web <i class="fa-solid fa-plus"></i>
+            </button>
+            <button
+                :style="{ display: origen == 'Dashboard' ? 'none' : 'flex', fontSize: '14rem', backgroundColor: '#cb0d0d4d', color: 'red' }"
+                @click="() => logOut_popout()" class="menu animate__animated animate__slideInUp logout">
+                <i class="fa-solid fa-right-from-bracket"
+                    :style="{ display: origen == 'Dashboard' ? 'none' : 'flex', fontSize: '1.3rem' }"></i>
+                <!-- <i  class="fa-solid fa-person-walking-arrow-right" :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'1.3rem' }"></i> -->
             </button>
             <div class="perfil">
                 <img src="../../img/Perfil_pro.jpeg" alt="">
@@ -37,7 +45,13 @@ defineProps({
     </div>
 </template>
 
-<style lang="sass" >
+<style lang="sass">
+
+.logout
+    width: auto !important
+    border-radius: 1rem
+    justify-content: center
+    align-items: center
 
 .header
     display: flex
