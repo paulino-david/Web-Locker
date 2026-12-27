@@ -18,7 +18,7 @@ def subir_web(request,user):
 
     webs = [web["web"] for web in leer_webs(user)]
 
-    if not filter(lambda web: web.lower()==dominio.lower()):
+    if not filter(lambda web: web.lower()==dominio.lower(),webs):
         print(webs)
 
         if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
