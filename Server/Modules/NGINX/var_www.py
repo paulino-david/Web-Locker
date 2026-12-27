@@ -16,6 +16,9 @@ def subir_web(request,user):
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
+    webs = [filter(lambda web: web.web,leer_webs(user))]
+    print(webs)
+
     if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
         raise PermissionError("Datos no validos")
 
@@ -64,7 +67,7 @@ def subir_web(request,user):
 
     return nombre,dominio
 
-def leer_webs(request,user):
+def leer_webs(user):
 
     user_webs = subprocess.run(["ls","/var/www/{}".format(user)],check=True,capture_output=True,text=True)
     webs = user_webs.stdout.split("\n")
@@ -72,11 +75,10 @@ def leer_webs(request,user):
     webs_enabled = subprocess.run(["ls","/etc/nginx/sites-enabled/".format(user)],check=True,capture_output=True,text=True)
     enabled = webs_enabled.stdout.split("\n")
 
-
-
     return [{"web": web,"estado": True if web in enabled else False} for web in webs[:len(webs)-1]]
 
-def eliminar_web(request,user,web):
+
+def eliminar_web(user,web):
 
     try:
         #Desenlazar

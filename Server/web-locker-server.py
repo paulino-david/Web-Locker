@@ -186,7 +186,7 @@ def leer_web():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
         
-        webs=leer_webs(request,user)
+        webs=leer_webs(user)
 
         return jsonify(data=True,webs=webs),200
 
@@ -204,7 +204,7 @@ def eliminar_webs():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
         
-        if not eliminar_web(request,user,web):
+        if not eliminar_web(user,web):
 
             return jsonify(data=False,respuesta="Web no elimindada con exito")
         
