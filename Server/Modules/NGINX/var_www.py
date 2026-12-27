@@ -6,12 +6,13 @@ def user_dir_www(user):
     subprocess.run(["sudo","chown","{}:{}".format(user,user),"/var/www/{}".format(user)],check=True)
 
 
-def subir_web(request,dominio,user):
+def subir_web(request,user):
     RUTA = "/var/www/{}/".format(user)
 
     zip = request.files["zip"]
     nombre = request.form["nombre"]
     alias = request.form["alias"]
+    dominio = request.form["dominio"]
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
