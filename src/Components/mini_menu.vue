@@ -21,7 +21,7 @@ console.log(origen)
     </div>
 
     <button :style="{ display: origen == 'Dashboard' ? 'none' : 'flex' }"
-      @click="() => router.push({ name: 'Nueva web', query: { origin: 'Dashboard' } })" v-show="menu"
+      @click="() => router.push({ name: 'Web', query: { origin: 'Dashboard' } })" v-show="menu"
       class="menu animate__animated animate__slideInUp ">
       <i class="fa-solid fa-plus"></i>
     </button>

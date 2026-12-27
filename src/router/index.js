@@ -36,8 +36,8 @@ export const router = createRouter({
       component: ()=> import("@/views/Pages/dashboard.vue")
     },
     {
-      path:"/Nueva web",
-      name: "Nueva web",
+      path:"/Web",
+      name: "Web",
       component: ()=> import("@/views/Pages/add_web.vue")
     }
   ],

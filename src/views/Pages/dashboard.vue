@@ -196,8 +196,15 @@ onMounted( async () =>{
 
     .mis_webs,.webs
         width: 100% !important
+
     .seccion_webs
         width: 100% !important
         padding: auto 0
+        display: flex !important
+        flex-direction: column
+        gap: 1rem !important
+        align-item: flex-start
+
+
 
 </style>

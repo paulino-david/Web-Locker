@@ -1,5 +1,6 @@
 <script setup >
 import { popup } from '@/js/popup';
+import router from '@/router';
 
 defineProps({
     nombre:{type:String},
@@ -11,7 +12,7 @@ defineProps({
 
 </script>
 <template>
-    <div class="tarjeta">
+    <div class="tarjeta" >
         <div class="img-status">
             <div class="img">
                 <img src="https://images.rawpixel.com/image_png_social_square/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvdjkzNC1udW5ueS0xNC5wbmc.png?s=-htRGYRwxBXUzl2aOIDwkm2SayRoMExh5qYbbRrCZbo" alt="imagen de web">
@@ -31,7 +32,7 @@ defineProps({
             </div>
 
                 <div class="btns">
-                    <button  type="button"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web',`¿Seguro quiere borrar la web ${nombre}?`,'borrar',{nombre,reload})" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
+                    <button  type="button" @click="router.push({name: 'Web',query:{origin:'tarjeta',web:nombre}})"><i class="fa-solid fa-pen-to-square"></i></button><button @click="()=>popup('Borrar web',`¿Seguro quiere borrar la web ${nombre}?`,'borrar',{nombre,reload})" class="borrar" type="button"><i class="fa-solid fa-trash-arrow-up"></i></button>
                 </div>
 
         </div>

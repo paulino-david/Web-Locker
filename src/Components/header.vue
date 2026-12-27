@@ -4,7 +4,8 @@ import { router } from '@/router/index.js';
 
 defineProps({
     buscar: { type: Boolean, default: true },
-    new_web: { type: Boolean, default: true }
+    new_web: { type: Boolean, default: true },
+    webs: {type: Array, default: []}
 })
 
 
@@ -22,12 +23,16 @@ defineProps({
             </div>
             <div class="select">
                 <select name="" id="">
-                    <option value="">Buscar por</option>
+                    
+                    <option value="" disabled selected>Buscar por</option>
+                    <option value="">Webs subidas</option>
+                    <option value="">Webs no subidas</option>
+
                 </select>
             </div>
         </div>
         <div class="add-web-btn">
-            <button v-show="new_web" @click="() => router.push({ name: 'Nueva web' })">
+            <button v-show="new_web" @click="() => router.push({ name: 'Web' })">
                 Añadir web <i class="fa-solid fa-plus"></i>
             </button>
             <button

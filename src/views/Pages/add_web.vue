@@ -6,66 +6,73 @@ import { mialert } from '@/js/sweetalert.js';
 
 import { router } from '@/router/index.js'
 import { ref } from 'vue';
+import { useRoute } from 'vue-router';
 
 const web_site = ref()
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
+const rutas = useRoute()
+let origin = ref(rutas.query.origin)
 
 const ref_file = ref()
 
-const file_choosen= ref()
-const nombre = ref()
+const file_choosen = ref()
+const nombre = ref(rutas.query.web)
 const dominio = ref()
 const alias = ref()
 const email = ref()
 const descripcion = ref()
 
-const onFile = (event:Event) =>{
-    
+
+const onFile = (event: Event) => {
+
     const file = (event.target as HTMLInputElement).files?.[0] ?? null
     console.log(file)
 
-    file_choosen.value= file
+    file_choosen.value = file
 
 }
 
-const subirWeb = async () =>{
+const subirWeb = async () => {
 
-    try{
+    try {
 
-        let inputs = [nombre.value,dominio.value,alias.value,email.value,descripcion.value]
+        let inputs = [nombre.value, dominio.value, alias.value, email.value, descripcion.value]
 
         // console.log(inputs.includes(undefined))
 
-        if (!inputs.includes(undefined)){
+        if (!inputs.includes(undefined)) {
 
             const form = new FormData()
 
-            form.append("user",user)
-            form.append("zip",file_choosen.value)
-            form.append("nombre",nombre.value)
-            form.append("dominio",dominio.value)
-            form.append("alias",alias.value)
-            form.append("email",email.value)
-            form.append("descripcion",descripcion.value)
-        
-            const api = axios.create({baseURL:"/api"})
-        
-            const axxios = await api.post("/subir_nueva_web",form)
+            form.append("user", user)
+            form.append("zip", file_choosen.value)
+            form.append("nombre", nombre.value)
+            form.append("dominio", dominio.value)
+            form.append("alias", alias.value)
+            form.append("email", email.value)
+            form.append("descripcion", descripcion.value)
+
+            const api = axios.create({ baseURL: "/api" })
+
+            const axxios = await api.post("/subir_nueva_web", form)
             const respuesta = await axxios.data
-        
+
             console.log(respuesta)
-            mialert("Web subida con exito","","success","top",false,true,true)
+            mialert("Web subida con exito", "", "success", "top", false, true, true)
         }
-        else{
-            mialert("Formulario incompleto","","error","top",false,true,true)
+        else {
+            mialert("Formulario incompleto", "", "error", "top", false, true, true)
         }
 
     }
-    catch (e){
+    catch (e) {
         console.log(e.status)
-        
-        mialert("Error en el servidor","","error","top",false,true,true)
+        if (e.status == 409) {
+            mialert("Web ya existente", "", "error", "top", false, true, true)
+
+        }
+        // mialert("Error en el servidor", "", "error", "top", false, true, true)
     }
 
 }
@@ -82,18 +89,23 @@ const subirWeb = async () =>{
             <div class="div-volver">
 
                 <i @click="() => router.push({ name: 'Dashboard' })" class="fa-solid fa-angle-left"></i>
-                <h2>
+                <h2 v-if="origin != 'tarjeta'">
                     Añadir nueva web
                 </h2>
+
+                <h2 v-if="origin == 'tarjeta'">
+                    Editar web
+                </h2>
+
 
             </div>
 
             <div class="down-web">
 
                 <div class="mis_webs">
-    
+
                     <form @submit.prevent="subirWeb" class="formulario" action="">
-    
+
                         <div class="inputs">
                             <div class="input">
                                 <label for="Nombre">Nombre</label>
@@ -104,48 +116,53 @@ const subirWeb = async () =>{
                                 <input name="Dominio" type="text" v-model="dominio" placeholder="web.com">
                             </div>
                         </div>
-    
+
                         <div class="inputs">
                             <div class="input">
                                 <label for="Alias">Alias</label>
-                                <input name="Alias" type="text" v-model="alias" placeholder="Un nombre breve de la web" maxlength="10">
+                                <input name="Alias" type="text" v-model="alias" placeholder="Un nombre breve de la web"
+                                    maxlength="10">
                             </div>
                             <div class="input">
                                 <label for="Email">Email</label>
                                 <input name="Email" type="email" v-model="email" placeholder="web@gmail.com">
                             </div>
                         </div>
-    
+
                         <div class="inputs">
                             <div class="input">
                                 <label for="Descripcion">Descripcion</label>
-                                <textarea name="Descripcion" v-model="descripcion" id="" placeholder="Esta web sirve para ..."></textarea>
+                                <textarea name="Descripcion" v-model="descripcion" id=""
+                                    placeholder="Esta web sirve para ..."></textarea>
                             </div>
-    
+
                         </div>
 
                         <div class="subir-btn">
-                            <button type="submit">
+                            <button v-if="origin!='tarjeta'" type="submit">
                                 Subir <i class="fa-solid fa-cloud-arrow-up"></i>
                             </button>
+                            <button v-if="origin=='tarjeta'" type="submit">
+                                Editar <i class="fa-solid fa-cloud-arrow-up"></i>
+                            </button>
                         </div>
-    
+
                     </form>
-    
+
                 </div>
-    
+
                 <aside class="info_webs">
-    
+
                     <div class="web_perfil">
-                        <i @click="()=>ref_file?.click()" v-if="!file_choosen" class="fa-solid fa-folder-plus"></i>
-                        <i class="fa-solid fa-folder" @click="()=>ref_file?.click()" v-if="file_choosen"></i>
+                        <i @click="() => ref_file?.click()" v-if="!file_choosen" class="fa-solid fa-folder-plus"></i>
+                        <i class="fa-solid fa-folder" @click="() => ref_file?.click()" v-if="file_choosen"></i>
                         <!-- <img :src="web_site"  > -->
 
-                        <h3  v-if="file_choosen" >
+                        <h3 v-if="file_choosen">
                             <samp>
                                 {{ file_choosen.name ?? "" }}
                             </samp>
-                            <samp class="eliminar" @click="file_choosen=''">
+                            <samp class="eliminar" @click="file_choosen = ''">
                                 Eliminar
                             </samp>
 
@@ -153,7 +170,8 @@ const subirWeb = async () =>{
                     </div>
 
 
-                    <input v-show="false" ref="ref_file" @change="onFile" type="file" value="" name="" id="" accept=".zip,application/zip">
+                    <input v-show="false" ref="ref_file" @change="onFile" type="file" value="" name="" id=""
+                        accept=".zip,application/zip">
 
                     <div class="perfilDown">
                         <h3>
@@ -164,7 +182,7 @@ const subirWeb = async () =>{
                         </button>
                     </div>
 
-    
+
                 </aside>
             </div>
         </div>
@@ -349,7 +367,13 @@ const subirWeb = async () =>{
 
     .subir-btn
         button
-            font-size: 1.5rem
+            font-size: 1.2rem
             width: 50% !important
+
+    .web_perfil
+        height: 10rem !important
+        width: 10rem !important
+        i
+            font-size: 8rem !important
 
 </style>
