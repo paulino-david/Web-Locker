@@ -64,6 +64,7 @@ const subirWeb = async () =>{
     }
     catch (e){
         console.log(e.status)
+        
         mialert("Error en el servidor","","error","top",false,true,true)
     }
 

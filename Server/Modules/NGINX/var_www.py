@@ -6,66 +6,69 @@ def user_dir_www(user):
     subprocess.run(["sudo","chown","{}:{}".format(user,user),"/var/www/{}".format(user)],check=True)
 
 
-def subir_web(request,user):
+def subir_web(request,dominio,user):
     RUTA = "/var/www/{}/".format(user)
 
     zip = request.files["zip"]
     nombre = request.form["nombre"]
-    dominio = request.form["dominio"]
     alias = request.form["alias"]
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
     webs = [web["web"] for web in leer_webs(user)]
-    print(webs)
 
-    if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
-        raise PermissionError("Datos no validos")
+    if not filter(lambda web: web.lower()==dominio.lower()):
+        print(webs)
 
-    #Crea el zip
-    ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
-    zip.save(ruta_web_zip)
+        if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
+            raise PermissionError("Datos no validos")
 
-    # subprocess.run(["scp","-r","{}".format(web),"{}@web-locker:/var/www/{}/".format(user,user)],check=True)
+        #Crea el zip
+        ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
+        zip.save(ruta_web_zip)
 
-    if not zipfile.is_zipfile(ruta_web_zip):
+        # subprocess.run(["scp","-r","{}".format(web),"{}@web-locker:/var/www/{}/".format(user,user)],check=True)
 
-        #Elinina al zip si descubre que el paquete enviado no es un zip
-        os.remove(ruta_web_zip)
-        raise ValueError("Fallo de documento")
+        if not zipfile.is_zipfile(ruta_web_zip):
 
-    else:
+            #Elinina al zip si descubre que el paquete enviado no es un zip
+            os.remove(ruta_web_zip)
+            raise ValueError("Fallo de documento")
 
-        #Crea la carpeta origna de la web y le da pertenencia al usuario
-        ruta_web_original= os.path.join(RUTA)
+        else:
 
-        with zipfile.ZipFile(ruta_web_zip) as z:
-            # print(z.namelist()[0].split("/",1))
-            nombre_file_en_zip = z.namelist()[0].split("/",1)[0]
- 
-        # subprocess.run(["mkdir",ruta_web_original],check=True)
+            #Crea la carpeta origna de la web y le da pertenencia al usuario
+            ruta_web_original= os.path.join(RUTA)
 
-        # Traslada el contenido del zip a la carpeta ./
-        subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
+            with zipfile.ZipFile(ruta_web_zip) as z:
+                # print(z.namelist()[0].split("/",1))
+                nombre_file_en_zip = z.namelist()[0].split("/",1)[0]
+    
+            # subprocess.run(["mkdir",ruta_web_original],check=True)
 
-        #Renombrar el fichero
-        nuevo_renombre = os.path.join(ruta_web_original,nombre)
-        if not os.path.exists(nuevo_renombre):
-            subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nuevo_renombre], check=True)
+            # Traslada el contenido del zip a la carpeta ./
+            subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
 
-        #Hacerle propietario de la carpeta al usuario
-        subprocess.run(["chown","{}:{}".format(user,user),nuevo_renombre],check=True)
+            #Renombrar el fichero
+            nuevo_renombre = os.path.join(ruta_web_original,nombre)
+            if not os.path.exists(nuevo_renombre):
+                subprocess.run(["mv",os.path.join(ruta_web_original,nombre_file_en_zip),nuevo_renombre], check=True)
 
-        #Ajustar los permisos
-        subprocess.run(["chmod","755",nuevo_renombre],check=True)
-        subprocess.run(["find",nuevo_renombre,"-type","d","-exec","chmod","755","{}", "+"],check=True)
-        subprocess.run(["find",nuevo_renombre,"-type","f","-exec","chmod","644","{}", "+"],check=True)
+            #Hacerle propietario de la carpeta al usuario
+            subprocess.run(["chown","{}:{}".format(user,user),nuevo_renombre],check=True)
+
+            #Ajustar los permisos
+            subprocess.run(["chmod","755",nuevo_renombre],check=True)
+            subprocess.run(["find",nuevo_renombre,"-type","d","-exec","chmod","755","{}", "+"],check=True)
+            subprocess.run(["find",nuevo_renombre,"-type","f","-exec","chmod","644","{}", "+"],check=True)
 
 
-        #Elimina al zip despues de todo
-        os.remove(ruta_web_zip)
+            #Elimina al zip despues de todo
+            os.remove(ruta_web_zip)
 
-    return nombre,dominio
+        return nombre,dominio
+
+    raise FileExistsError("Ya existe esta web")
 
 def leer_webs(user):
 

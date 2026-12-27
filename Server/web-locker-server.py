@@ -176,6 +176,9 @@ def nueva_web():
 
     except ValueError:
         return jsonify(data="Datos no validos",icono="error"), 400
+
+    except FileExistsError:
+        return jsonify(data="Ya existe esta web",icono="error"), 409
         
 @app.post("/api/leer_webs")
 def leer_web():
