@@ -16,7 +16,7 @@ def subir_web(request,user):
     email = request.form["email"]
     descripcion = request.form["descripcion"]
 
-    webs = [filter(lambda web: web.web,leer_webs(user))]
+    webs = list(filter(lambda web: web.web,leer_webs(user)))
     print(webs)
 
     if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
