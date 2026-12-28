@@ -81,6 +81,30 @@ const subirWeb = async () => {
     }
 
 }
+
+const edita_web= async () =>{
+
+    const formData = new FormData()
+
+    formData.append("user",user)
+    formData.append("web",datos_placeHolder.value?.nombre)
+    formData.append("datos",JSON.stringify({
+        nombre:nombre.value,
+        dominio:dominio.value,
+        alias:alias.value,
+        email:email.value,
+        descripcion:descripcion.value
+    }))
+
+    const axxios = await axios.creat({baseURL:"/api/"})
+    const api = await axxios.post("modificar_web",formData)
+
+    const respuesta = await api.data
+    console.log(respuesta)
+
+    // console.log(formData.get("datos"))
+}
+
 const datos_tarjeta = async () => {
     const formData = new FormData()
     formData.append("user", user)
@@ -128,7 +152,7 @@ if (origin.value == "tarjeta") {
 
                 <div class="mis_webs">
 
-                    <form @submit.prevent="subirWeb" class="formulario" action="">
+                    <form @submit.prevent="()=>origin=='tarjeta'?edita_web():subirWeb()" class="formulario" action="">
 
                         <div class="inputs">
                             <div class="input">
