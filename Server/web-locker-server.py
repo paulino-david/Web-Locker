@@ -220,7 +220,7 @@ def leer_datos_webs():
         fecha = datos_web[5].strftime("%d/%m/%Y")
         print(fecha)
 
-        return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4],"fecha_registro":datos_web[5]}), 200 
+        return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4],"fecha_registro": fecha}), 200 
 
     return jsonify(data=datos_web),200
 
