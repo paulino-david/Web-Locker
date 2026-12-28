@@ -215,10 +215,10 @@ def leer_datos_webs():
 
     if datos_web:
 
-        print(datos_web[5].split()[0])
 
         # fecha = parsedate_to_datetime(datos_web[5])
-        # fecha = fecha.strftime("%d/%m/%Y")
+        fecha = datos_web[5].strftime("%d/%m/%Y")
+        print(fecha)
 
         return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4],"fecha_registro":datos_web[5]}), 200 
 
