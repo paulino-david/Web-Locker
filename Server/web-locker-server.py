@@ -215,7 +215,7 @@ def leer_datos_webs():
 
     if datos_web:
 
-        print(datos_web[5])
+        print(datos_web[5].split()[0])
 
         # fecha = parsedate_to_datetime(datos_web[5])
         # fecha = fecha.strftime("%d/%m/%Y")
