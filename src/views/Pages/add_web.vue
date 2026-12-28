@@ -5,7 +5,7 @@ import { mialert } from '@/js/sweetalert.js';
 // import Tarjeta from '@/Components/tarjeta.vue';
 
 import { router } from '@/router/index.js'
-import { ref } from 'vue';
+import { onMounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const web_site = ref()
@@ -17,7 +17,7 @@ let origin = ref(rutas.query.origin)
 const ref_file = ref()
 
 const file_choosen = ref()
-const nombre = ref(rutas.query.web)
+const nombre = ref()
 const dominio = ref()
 const alias = ref()
 const email = ref()
@@ -75,6 +75,22 @@ const subirWeb = async () => {
         // mialert("Error en el servidor", "", "error", "top", false, true, true)
     }
 
+}
+const datos_tarjeta = async () =>{
+    const formData = new FormData()
+    formData.append("user",user)
+    formData.append("web",rutas.query.web)
+    
+    const axxios = axios.create({baseURL:"/api/"})
+    const api = await axxios.post("leer_datos_web", formData)
+
+    const respuesta = await api.data
+}
+
+if (origin.value=="tarjeta"){
+    onMounted(()=>{
+        datos_tarjeta()
+    })
 }
 
 </script>

@@ -197,6 +197,17 @@ def leer_web():
         return jsonify(data="Datos no validos",icono="error"), 400
 
 
+@app.post("/api/leer_datos_web")
+def leer_datos_web():
+
+    user = request.form["user"]
+    web = request.form["web"]
+
+    cursor.execute("select nombre, dominio, alias, email, descripcion from web W inner join usuario U on U.id=W.IDUsuario on U.nombre=%s and W.nombre=%s",(user,web))
+
+    datos_web = cursor.fetchall()
+    return jsonify(data=datos_web), 200 
+
 @app.post("/api/eliminar_web")
 def eliminar_webs():
 
