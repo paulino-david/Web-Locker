@@ -2,6 +2,7 @@ from flask import Flask, request, jsonify
 from flask_cors import cross_origin, CORS
 from dotenv import load_dotenv
 import mysql.connector,os,resend
+from werkzeug.exceptions import BadRequestKeyError
 
 from Modules.DB.usuario import add_user,read_user,update_user,delete_user,verify_user
 from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo, caducar_codigo
@@ -177,7 +178,7 @@ def nueva_web():
     except ValueError:
         return jsonify(data="Datos no validos o incompletos",icono="error"), 400
 
-    except werkzeug.exceptions.BadRequestKeyError:
+    except BadRequestKeyError:
         return jsonify(data="Datos no validos o incompletos",icono="error"), 400
 
 
