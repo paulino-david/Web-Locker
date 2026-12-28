@@ -76,20 +76,28 @@ const subirWeb = async () => {
     }
 
 }
-const datos_tarjeta = async () =>{
+const datos_tarjeta = async () => {
     const formData = new FormData()
-    formData.append("user",user)
-    formData.append("web",rutas.query.web)
-    
-    const axxios = axios.create({baseURL:"/api/"})
+    formData.append("user", user)
+    formData.append("web", rutas.query.web)
+
+    const axxios = axios.create({ baseURL: "/api/" })
     const api = await axxios.post("leer_datos_web", formData)
 
     const respuesta = await api.data
+    const datos = respuesta.data
+
+    nombre.value = datos.nombre
+    dominio.value = datos.dominio
+    alias.value = datos.alias
+    email.value = datos.email
+    descripcion.value = datos.descripcion
+
     console.log(respuesta)
 }
 
-if (origin.value=="tarjeta"){
-    onMounted(()=>{
+if (origin.value == "tarjeta") {
+    onMounted(() => {
         datos_tarjeta()
     })
 }
@@ -156,10 +164,10 @@ if (origin.value=="tarjeta"){
                         </div>
 
                         <div class="subir-btn">
-                            <button v-if="origin!='tarjeta'" type="submit">
+                            <button v-if="origin != 'tarjeta'" type="submit">
                                 Subir <i class="fa-solid fa-cloud-arrow-up"></i>
                             </button>
-                            <button v-if="origin=='tarjeta'" type="submit">
+                            <button v-if="origin == 'tarjeta'" type="submit">
                                 Editar <i class="fa-solid fa-cloud-arrow-up"></i>
                             </button>
                         </div>
@@ -171,8 +179,11 @@ if (origin.value=="tarjeta"){
                 <aside class="info_webs">
 
                     <div class="web_perfil">
-                        <i @click="() => ref_file?.click()" v-if="!file_choosen" class="fa-solid fa-folder-plus"></i>
-                        <i class="fa-solid fa-folder" @click="() => ref_file?.click()" v-if="file_choosen"></i>
+
+                        <i @click="() => ref_file?.click()" v-if="!file_choosen && origin != 'tarjeta'"
+                            class="fa-solid fa-folder-plus"></i>
+                        <i class="fa-solid fa-folder" @click="() => { if (origin != 'tarjeta') ref_file?.click() }"
+                            v-if="file_choosen || origin == 'tarjeta'"></i>
                         <!-- <img :src="web_site"  > -->
 
                         <h3 v-if="file_choosen">
@@ -191,10 +202,13 @@ if (origin.value=="tarjeta"){
                         accept=".zip,application/zip">
 
                     <div class="perfilDown">
-                        <h3>
+                        <h3 v-if="origin != 'tarjeta'">
                             Click para seleccionar la carpeta de la web
                         </h3>
-                        <button type="button">
+                        <h3 v-if="origin == 'tarjeta'">
+                            Modifique lo que quiera y suba los cambios para aplicarlos
+                        </h3>
+                        <button type="button" v-if="origin != 'tarjeta'">
                             Guardar
                         </button>
                     </div>

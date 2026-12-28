@@ -216,6 +216,19 @@ def leer_datos_web():
 
     return jsonify(data=datos_web),200
 
+@app.post("/api/modificar_web")
+def modificar_webs():
+
+    user= request.form["user"]
+    web = request.form["web"]
+
+    try:
+        if ruta_relacional([user]):
+            raise PermissionError("Datos no validos")
+
+    except PermissionError:
+        return jsonify(data="Datos no validos",icono="error"), 400
+
 @app.post("/api/eliminar_web")
 def eliminar_webs():
 
@@ -226,7 +239,7 @@ def eliminar_webs():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
         
-        if not eliminar_web(conn,cursor,user,web,user):
+        if not eliminar_web(conn,cursor,user,web):
 
             return jsonify(data=False,respuesta="Web no elimindada con exito")
         

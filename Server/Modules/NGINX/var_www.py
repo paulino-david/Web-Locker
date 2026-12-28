@@ -6,7 +6,6 @@ def user_dir_www(user):
     subprocess.run(["sudo","mkdir","/var/www/{}".format(user)],check=True)
     subprocess.run(["sudo","chown","{}:{}".format(user,user),"/var/www/{}".format(user)],check=True)
 
-
 def subir_web(conn,cursor,request,user):
     RUTA = "/var/www/{}/".format(user)
 
@@ -81,8 +80,9 @@ def leer_webs(user):
 
     return [{"web": web,"estado": True if web in enabled else False} for web in webs[:len(webs)-1]]
 
+# def modificar_web(conn,cursor,user,web)
 
-def eliminar_web(conn,cursor,user,web,nombre):
+def eliminar_web(conn,cursor,user,web):
 
     try:
         #Desenlazar
@@ -95,11 +95,10 @@ def eliminar_web(conn,cursor,user,web,nombre):
         subprocess.run(["rm","-rf","/var/www/{user}/{web}".format(user=user,web=web)])
 
         #Eliminar en la base de datos
-        eliminar_web_BBDD(conn,cursor,user,nombre)
+        eliminar_web_BBDD(conn,cursor,user,web)
         return True
 
     except:
         return "Error"
 
-    return
 

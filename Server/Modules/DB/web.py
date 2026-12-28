@@ -6,8 +6,22 @@ def subir_web_BBDD(conn,cursor,user,nombre,dominio,alias,email,describcion):
 
     return
 
-def eliminar_web_BBDD(conn,cursor,user,nombre):
-    cursor.execute("Delete from web W inner join usuario U on U.id = W.IDUsuario wehre U.usuario=%s and W.nombre=%s",(user,nombre))
+def eliminar_web_BBDD(conn,cursor,user,web):
+    cursor.execute("Delete from web W inner join usuario U on U.id = W.IDUsuario wehre U.usuario=%s and W.nombre=%s",(user,web))
     conn.commit()
 
     return
+
+def modificar_web_BBDD(conn,cursor,user,datos:dict) -> bool:
+
+    claves = list(datos.keys())
+    valor = list(datos.values())
+
+
+    for i in range(len(claves)):
+        cursor.execute("Update web set {}=%s where usuario=%s".format(claves[i]),(valor[i],user))
+
+        conn.commit()
+
+    
+
