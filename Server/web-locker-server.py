@@ -203,7 +203,7 @@ def leer_datos_web():
     user = request.form["user"]
     web = request.form["web"]
 
-    cursor.execute("select nombre, dominio, alias, email, descripcion from web W inner join usuario U on U.id=W.IDUsuario on U.nombre=%s and W.nombre=%s",(user,web))
+    cursor.execute("select nombre, dominio, alias, email, descripcion from web W inner join usuario U on U.id=W.IDUsuario where U.nombre=%s and W.nombre=%s",(user,web))
 
     datos_web = cursor.fetchall()
     return jsonify(data=datos_web), 200 
