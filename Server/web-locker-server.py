@@ -205,7 +205,7 @@ def leer_datos_web():
 
     cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
 
-    datos_web = cursor.fetchall()
+    datos_web = cursor.fetchone()
 
     print(datos_web)
     print(len(datos_web))
