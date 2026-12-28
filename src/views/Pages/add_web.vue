@@ -72,6 +72,9 @@ const subirWeb = async () => {
             mialert("Web ya existente", "", "error", "top", false, true, true)
 
         }
+        else if (e.status == 400){
+            mialert("Datos invalidos o incompletos", "", "error", "top", false, true, true)
+        }
         // mialert("Error en el servidor", "", "error", "top", false, true, true)
     }
 
