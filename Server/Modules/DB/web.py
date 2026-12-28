@@ -12,13 +12,21 @@ def eliminar_web_BBDD(conn,cursor,user,web):
 
     return
 
+def leer_datos_web(conn,cursor,user,web):
+
+    cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion, W.Fecha_registro from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
+    
+    datos_web = cursor.fetchone()
+
+    return datos_web
+
 def modificar_web_BBDD(conn,cursor,user,datos:dict) -> bool:
 
     claves = list(datos.keys())
     valor = list(datos.values())
 
     for i in range(len(claves)):
-        
+
         if valor[i]:
             cursor.execute("Update web set {}=%s where usuario=%s".format(claves[i]),(valor[i],user))
 

@@ -103,7 +103,7 @@ const datos_tarjeta = async (web) => {
                                 <strong>Dominio: </strong><samp>{{ informacion?.dominio }}</samp>
                             </div>
                             <div>
-                                <strong>Fecha de despliegue: </strong><samp>{{ informacion?.Fecha_registro }}</samp>
+                                <strong>Fecha de despliegue: </strong><samp>{{ informacion?.fecha_registro }}</samp>
                             </div>
 
                         </div>

@@ -2,11 +2,15 @@ from flask import Flask, request, jsonify
 from flask_cors import cross_origin, CORS
 from dotenv import load_dotenv
 import mysql.connector,os,resend
+
+from email.utils import parsedate_to_datetime
 from werkzeug.exceptions import BadRequestKeyError
 
 from Modules.DB.usuario import add_user,read_user,update_user,delete_user,verify_user
 from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo, caducar_codigo
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
+
+from Modules.DB.web import leer_datos_web
 
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
 from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web
@@ -202,21 +206,19 @@ def leer_web():
 
 
 @app.post("/api/leer_datos_web")
-def leer_datos_web():
+def leer_datos_webs():
 
     user = request.form["user"]
     web = request.form["web"]
 
-    cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion, W.Fecha_registro from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
-
-    datos_web = cursor.fetchone()
-
-    print(datos_web)
-    print(len(datos_web))
+    datos_web = leer_datos_web(conn,cursor,user,web)
 
     if datos_web:
 
-        return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4],"fecha_registro":datos_web[5]}), 200 
+        fecha = parsedate_to_datetime(datos_web[5])
+        fecha = fecha.strftime("%d/%m/%Y")
+
+        return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4],"fecha_registro":fecha}), 200 
 
     return jsonify(data=datos_web),200
 
