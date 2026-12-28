@@ -210,7 +210,11 @@ def leer_datos_web():
     print(datos_web)
     print(len(datos_web))
 
-    return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4]}), 200 
+    if datos_web:
+
+        return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4]}), 200 
+
+    return jsonify(data=datos_web),200
 
 @app.post("/api/eliminar_web")
 def eliminar_webs():
