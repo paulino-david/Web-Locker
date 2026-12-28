@@ -85,6 +85,7 @@ const datos_tarjeta = async () =>{
     const api = await axxios.post("leer_datos_web", formData)
 
     const respuesta = await api.data
+    console.log(respuesta)
 }
 
 if (origin.value=="tarjeta"){

@@ -206,7 +206,8 @@ def leer_datos_web():
     cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
 
     datos_web = cursor.fetchall()
-    return jsonify(data=datos_web), 200 
+
+    return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4]}), 200 
 
 @app.post("/api/eliminar_web")
 def eliminar_webs():
