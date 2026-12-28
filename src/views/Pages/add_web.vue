@@ -12,7 +12,7 @@ const web_site = ref()
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
 const rutas = useRoute()
-let origin = ref(rutas.query.origin)
+const origin = ref(rutas.query.origin)
 
 const ref_file = ref()
 
@@ -72,7 +72,7 @@ const subirWeb = async () => {
             mialert("Web ya existente", "", "error", "top", false, true, true)
 
         }
-        else if (e.status == 400){
+        else if (e.status == 400) {
             mialert("Datos invalidos o incompletos", "", "error", "top", false, true, true)
         }
         // mialert("Error en el servidor", "", "error", "top", false, true, true)
@@ -98,6 +98,7 @@ const datos_tarjeta = async () => {
 
     console.log(respuesta)
 }
+console.log(origin.value=="tarjeta")
 
 if (origin.value == "tarjeta") {
     onMounted(() => {
@@ -117,11 +118,11 @@ if (origin.value == "tarjeta") {
             <div class="div-volver">
 
                 <i @click="() => router.push({ name: 'Dashboard' })" class="fa-solid fa-angle-left"></i>
-                <h2 v-if="origin != 'tarjeta'">
+                <h2 v-show="origin != 'tarjeta'">
                     Añadir nueva web
                 </h2>
 
-                <h2 v-if="origin == 'tarjeta'">
+                <h2 v-show="origin == 'tarjeta'">
                     Editar web
                 </h2>
 
@@ -195,6 +196,12 @@ if (origin.value == "tarjeta") {
                             </samp>
                             <samp class="eliminar" @click="file_choosen = ''">
                                 Eliminar
+                            </samp>
+
+                        </h3>
+                        <h3 v-if="origin='tarjeta'">
+                            <samp>
+                                {{ nombre }}
                             </samp>
 
                         </h3>

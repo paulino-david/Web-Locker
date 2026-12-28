@@ -1,13 +1,16 @@
 <script setup>
 import { logOut_popout } from '@/js/popup';
 import { router } from '@/router/index.js';
+import { useRoute } from 'vue-router';
+
 
 defineProps({
     buscar: { type: Boolean, default: true },
     new_web: { type: Boolean, default: true },
-    webs: {type: Array, default: []}
+    webs: { type: Array, default: [] }
 })
-
+const ruta = useRoute()
+console.log(ruta.query.origin)
 
 </script>
 
@@ -23,7 +26,7 @@ defineProps({
             </div>
             <div class="select">
                 <select name="" id="">
-                    
+
                     <option value="" disabled selected>Buscar por</option>
                     <option value="">Webs subidas</option>
                     <option value="">Webs no subidas</option>
@@ -32,7 +35,7 @@ defineProps({
             </div>
         </div>
         <div class="add-web-btn">
-            <button v-show="new_web" @click="() => router.push({ name: 'Web' })">
+            <button v-show="new_web" @click="() => router.push({ name: 'Web', query: { origin: 'Dashboard' } })">
                 Añadir web <i class="fa-solid fa-plus"></i>
             </button>
             <button
