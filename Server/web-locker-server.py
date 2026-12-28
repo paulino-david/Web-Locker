@@ -160,7 +160,7 @@ def nueva_web():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
         
-        web,dominio = subir_web(request,user)
+        web,dominio = subir_web(conn,cursor,request,user)
 
         if web:
             user_web_config_sites_available(user,web,dominio)
@@ -207,7 +207,7 @@ def eliminar_webs():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
         
-        if not eliminar_web(user,web):
+        if not eliminar_web(conn,cursor,user,web,user):
 
             return jsonify(data=False,respuesta="Web no elimindada con exito")
         

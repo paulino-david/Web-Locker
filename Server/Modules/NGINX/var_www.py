@@ -1,12 +1,13 @@
 import subprocess,os,zipfile
 from Modules.Functions.control_rutas import ruta_relacional
+from Modules.DB.web import subir_web_BBDD,eliminar_web_BBDD
 
 def user_dir_www(user):
     subprocess.run(["sudo","mkdir","/var/www/{}".format(user)],check=True)
     subprocess.run(["sudo","chown","{}:{}".format(user,user),"/var/www/{}".format(user)],check=True)
 
 
-def subir_web(request,user):
+def subir_web(conn,cursor,request,user):
     RUTA = "/var/www/{}/".format(user)
 
     zip = request.files["zip"]
@@ -19,7 +20,6 @@ def subir_web(request,user):
     webs = [web["web"] for web in leer_webs(user)]
 
     if not filter(lambda web: web.lower()==dominio.lower(),webs):
-        print(webs)
 
         if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
             raise PermissionError("Datos no validos")
@@ -27,8 +27,6 @@ def subir_web(request,user):
         #Crea el zip
         ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
         zip.save(ruta_web_zip)
-
-        # subprocess.run(["scp","-r","{}".format(web),"{}@web-locker:/var/www/{}/".format(user,user)],check=True)
 
         if not zipfile.is_zipfile(ruta_web_zip):
 
@@ -42,11 +40,9 @@ def subir_web(request,user):
             ruta_web_original= os.path.join(RUTA)
 
             with zipfile.ZipFile(ruta_web_zip) as z:
-                # print(z.namelist()[0].split("/",1))
+
                 nombre_file_en_zip = z.namelist()[0].split("/",1)[0]
     
-            # subprocess.run(["mkdir",ruta_web_original],check=True)
-
             # Traslada el contenido del zip a la carpeta ./
             subprocess.run(["unzip",ruta_web_zip,"-d",ruta_web_original], check=True)
 
@@ -67,6 +63,9 @@ def subir_web(request,user):
             #Elimina al zip despues de todo
             os.remove(ruta_web_zip)
 
+            #Subir en la base de datos
+            subir_web_BBDD(conn,cursor,user,nombre,dominio,alias,email,descripcion)
+
         return nombre,dominio
 
     raise FileExistsError("Ya existe esta web")
@@ -82,7 +81,7 @@ def leer_webs(user):
     return [{"web": web,"estado": True if web in enabled else False} for web in webs[:len(webs)-1]]
 
 
-def eliminar_web(user,web):
+def eliminar_web(conn,cursor,user,web,nombre):
 
     try:
         #Desenlazar
@@ -94,6 +93,8 @@ def eliminar_web(user,web):
         #Eliminar la carpeta de la web
         subprocess.run(["rm","-rf","/var/www/{user}/{web}".format(user=user,web=web)])
 
+        #Eliminar en la base de datos
+        eliminar_web_BBDD(conn,cursor,user,nombre)
         return True
 
     except:
