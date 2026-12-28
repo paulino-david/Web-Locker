@@ -23,6 +23,8 @@ const alias = ref()
 const email = ref()
 const descripcion = ref()
 
+const datos_placeHolder = ref()
+
 
 const onFile = (event: Event) => {
 
@@ -88,17 +90,10 @@ const datos_tarjeta = async () => {
     const api = await axxios.post("leer_datos_web", formData)
 
     const respuesta = await api.data
-    const datos = respuesta.data
+    datos_placeHolder.value = respuesta.data
 
-    nombre.value = datos.nombre
-    dominio.value = datos.dominio
-    alias.value = datos.alias
-    email.value = datos.email
-    descripcion.value = datos.descripcion
-
-    console.log(respuesta)
+    console.log(datos_placeHolder.value)
 }
-console.log(origin.value=="tarjeta")
 
 if (origin.value == "tarjeta") {
     onMounted(() => {
@@ -138,23 +133,23 @@ if (origin.value == "tarjeta") {
                         <div class="inputs">
                             <div class="input">
                                 <label for="Nombre">Nombre</label>
-                                <input name="Nombre" type="text" v-model="nombre" placeholder="Web">
+                                <input name="Nombre" type="text" v-model="nombre" :placeholder="datos_placeHolder? datos_placeHolder.nombre : 'Web'">
                             </div>
                             <div class="input">
                                 <label for="Dominio">Dominio</label>
-                                <input name="Dominio" type="text" v-model="dominio" placeholder="web.com">
+                                <input name="Dominio" type="text" v-model="dominio" :placeholder="datos_placeHolder? datos_placeHolder.dominio : 'web.com'">
                             </div>
                         </div>
 
                         <div class="inputs">
                             <div class="input">
                                 <label for="Alias">Alias</label>
-                                <input name="Alias" type="text" v-model="alias" placeholder="Un nombre breve de la web"
+                                <input name="Alias" type="text" v-model="alias" :placeholder="datos_placeHolder? datos_placeHolder.alias : 'Un nombre breve de la web'"
                                     maxlength="10">
                             </div>
                             <div class="input">
                                 <label for="Email">Email</label>
-                                <input name="Email" type="email" v-model="email" placeholder="web@gmail.com">
+                                <input name="Email" type="email" v-model="email" :placeholder="datos_placeHolder? datos_placeHolder.email : 'web@gmail.com'">
                             </div>
                         </div>
 
@@ -162,7 +157,7 @@ if (origin.value == "tarjeta") {
                             <div class="input">
                                 <label for="Descripcion">Descripcion</label>
                                 <textarea name="Descripcion" v-model="descripcion" id=""
-                                    placeholder="Esta web sirve para ..."></textarea>
+                                    :placeholder="datos_placeHolder? datos_placeHolder.descripcion : 'Esta web sirve para ...'"></textarea>
                             </div>
 
                         </div>
@@ -199,9 +194,9 @@ if (origin.value == "tarjeta") {
                             </samp>
 
                         </h3>
-                        <h3 v-if="origin='tarjeta'">
+                        <h3 v-if="origin=='tarjeta'">
                             <samp>
-                                {{ nombre }}
+                                {{ datos_placeHolder?.nombre }}
                             </samp>
 
                         </h3>

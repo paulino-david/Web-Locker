@@ -7,6 +7,8 @@ import { onMounted, ref } from 'vue';
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
 const webs = ref([])
 
+const informacion = ref()
+
 const leer_webs = async () =>{
     const formData = new FormData()
     formData.append("user",user)
@@ -22,6 +24,20 @@ const leer_webs = async () =>{
 onMounted( async () =>{
     await leer_webs()
 })
+
+const datos_tarjeta = async (web) => {
+    const formData = new FormData()
+    formData.append("user", user)
+    formData.append("web",web)
+
+    const axxios = axios.create({ baseURL: "/api/" })
+    const api = await axxios.post("leer_datos_web", formData)
+
+    const respuesta = await api.data
+    informacion.value= respuesta.data
+    console.log(informacion.value)
+
+}
 
 
 
@@ -47,7 +63,7 @@ onMounted( async () =>{
 
                 <section class="seccion_webs">
 
-                    <Tarjeta :estado="web.estado" :webs="Array.from(webs)" :nombre=web.web v-for="web in Array.from(webs)" :reload="leer_webs"></Tarjeta>
+                    <Tarjeta @click="()=>datos_tarjeta(web.web)" :estado="web.estado" :webs="Array.from(webs)" :nombre=web.web v-for="web in Array.from(webs)" :reload="leer_webs"></Tarjeta>
 
                 </section>
             </div>
@@ -67,10 +83,7 @@ onMounted( async () =>{
                         </h3>
 
                         <p>
-                            Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quas exercitationem rem corrupti,
-                            officiis minima perferendis iusto iure, culpa id omnis magnam est voluptates modi non
-                            obcaecati
-                            similique rerum mollitia. Esse.
+                            {{informacion?.descripcion}}
                         </p>
 
                     </div>
@@ -81,13 +94,13 @@ onMounted( async () =>{
 
                         <div class="datos">
                             <div>
-                                <strong>Nombre: </strong><samp>Nombre de la web</samp>
+                                <strong>Nombre: </strong><samp>{{ informacion?.nombre }}</samp>
                             </div>
                             <div>
-                                <strong>Email: </strong><samp>Nombre de la web</samp>
+                                <strong>Email: </strong><samp>{{informacion?.email}}</samp>
                             </div>
                             <div>
-                                <strong>Dominio: </strong><samp>Nombre de la web</samp>
+                                <strong>Dominio: </strong><samp>{{ informacion?.dominio }}</samp>
                             </div>
                             <div>
                                 <strong>Fecha de despliegue: </strong><samp>12/12/2027</samp>

@@ -17,11 +17,12 @@ def modificar_web_BBDD(conn,cursor,user,datos:dict) -> bool:
     claves = list(datos.keys())
     valor = list(datos.values())
 
-
     for i in range(len(claves)):
-        cursor.execute("Update web set {}=%s where usuario=%s".format(claves[i]),(valor[i],user))
+        
+        if valor[i]:
+            cursor.execute("Update web set {}=%s where usuario=%s".format(claves[i]),(valor[i],user))
 
-        conn.commit()
+            conn.commit()
 
     
 

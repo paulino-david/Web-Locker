@@ -112,7 +112,7 @@ def verificar_code_register():
         
 
 @app.post("/api/new-passwd")
-def contrasena_temporal():
+def cambiar_contrasena():
     user= request.form["user"]
     code = request.form["passwd"]
 
@@ -132,7 +132,7 @@ def contrasena_temporal():
 
 
 @app.post("/api/new-passwd/verificar_codigo")
-def verificar_code_passwd():
+def codigo_verificacion_para_cambiar_contrasena():
     user = request.form["user"]
     code = request.form["code"]
 
@@ -181,7 +181,6 @@ def nueva_web():
     except BadRequestKeyError:
         return jsonify(data="Datos no validos o incompletos",icono="error"), 400
 
-
     except FileExistsError:
         return jsonify(data="Ya existe esta web",icono="error"), 409
         
@@ -208,7 +207,7 @@ def leer_datos_web():
     user = request.form["user"]
     web = request.form["web"]
 
-    cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
+    cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion, W.Fecha_registro from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
 
     datos_web = cursor.fetchone()
 

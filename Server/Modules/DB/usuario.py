@@ -32,13 +32,12 @@ def update_user(cursor,conn,usuario,datos:dict):
     claves = list(datos.keys())
     valor = list(datos.values())
 
-    print(claves)
-    print(valor)
-
     for i in range(len(claves)):
-        cursor.execute("Update usuario set {}=%s where usuario=%s".format(claves[i]),(valor[i],usuario))
 
-        conn.commit()
+        if valor[i]:
+            cursor.execute("Update usuario set {}=%s where usuario=%s".format(claves[i]),(valor[i],usuario))
+
+            conn.commit()
 
 
 #Eliminar usuario
