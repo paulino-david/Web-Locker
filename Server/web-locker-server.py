@@ -207,6 +207,9 @@ def leer_datos_web():
 
     datos_web = cursor.fetchall()
 
+    print(datos_web)
+    print(len(datos_web))
+
     return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4]}), 200 
 
 @app.post("/api/eliminar_web")
