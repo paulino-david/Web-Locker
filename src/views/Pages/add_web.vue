@@ -195,6 +195,7 @@ if (origin.value == "tarjeta") {
 
                         </h3>
                         <h3 v-if="origin=='tarjeta'">
+                            
                             <samp>
                                 {{ datos_placeHolder?.nombre }}
                             </samp>

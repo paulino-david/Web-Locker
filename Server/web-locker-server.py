@@ -3,14 +3,13 @@ from flask_cors import cross_origin, CORS
 from dotenv import load_dotenv
 import mysql.connector,os,resend
 
-from email.utils import parsedate_to_datetime
 from werkzeug.exceptions import BadRequestKeyError
 
 from Modules.DB.usuario import add_user,read_user,update_user,delete_user,verify_user
 from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo, caducar_codigo
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
 
-from Modules.DB.web import leer_datos_web
+from Modules.DB.web import leer_datos_web,modificar_web_BBDD
 
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
 from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web
@@ -215,8 +214,6 @@ def leer_datos_webs():
 
     if datos_web:
 
-
-        # fecha = parsedate_to_datetime(datos_web[5])
         fecha = datos_web[5].strftime("%d/%m/%Y")
         print(fecha)
 
@@ -229,10 +226,13 @@ def modificar_webs():
 
     user= request.form["user"]
     web = request.form["web"]
+    datos = request.form["datos"]
 
     try:
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
+
+        modificar_web_BBDD(conn,cursor,user,web,datos)
 
     except PermissionError:
         return jsonify(data="Datos no validos",icono="error"), 400

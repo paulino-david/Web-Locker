@@ -20,7 +20,7 @@ def leer_datos_web(conn,cursor,user,web):
 
     return datos_web
 
-def modificar_web_BBDD(conn,cursor,user,datos:dict) -> bool:
+def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
 
     claves = list(datos.keys())
     valor = list(datos.values())
@@ -28,7 +28,7 @@ def modificar_web_BBDD(conn,cursor,user,datos:dict) -> bool:
     for i in range(len(claves)):
 
         if valor[i]:
-            cursor.execute("Update web set {}=%s where usuario=%s".format(claves[i]),(valor[i],user))
+            cursor.execute("Update web set {}=%s where usuario=%s and web=%s".format(claves[i]),(valor[i],user,web))
 
             conn.commit()
 
