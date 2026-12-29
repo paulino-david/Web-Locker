@@ -258,7 +258,7 @@ def modificar_webs():
 
 
         modificar_web_BBDD(conn,cursor,user,web,datos)
-        jsonify(data="Modificacion con exito",icono="success"), 200
+        return jsonify(data="Modificacion con exito",icono="success"), 200
 
     except PermissionError:
         return jsonify(data="Datos no invalidos",icono="error"), 400
