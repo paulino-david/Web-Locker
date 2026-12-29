@@ -240,7 +240,7 @@ def modificar_webs():
 
         elif (datos["nombre"] and not datos["dominio"]) or (not datos["nombre"] and datos["dominio"]):
 
-            raise TypeError("Debe rellenar el nombre si rellena el dominio y viceversa") 
+            raise KeyError("Debe rellenar el nombre si rellena el dominio y viceversa") 
         
         #Elimina los enlaces, sites-available y cambia el nombre de la web en /var/www
         modificar_web(user,web,datos)
@@ -264,7 +264,7 @@ def modificar_webs():
     except ValueError:
         return jsonify(data="Datos invalidos o incompletos",icono="error"), 400
 
-    except TypeError:
+    except KeyError:
         return jsonify(data="Debe rellenar el nombre si rellena el dominio y viceversa",icono="error"), 400
 
 
