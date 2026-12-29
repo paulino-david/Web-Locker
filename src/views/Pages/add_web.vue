@@ -91,11 +91,11 @@ const edita_web = async () => {
         formData.append("user", user)
         formData.append("web", datos_placeHolder.value?.nombre)
         formData.append("datos", JSON.stringify({
-            nombre: nombre.value ,
-            dominio: dominio.value,
-            alias: alias.value ,
-            email: email.value,
-            descripcion: descripcion.value 
+            nombre: nombre.value ?? "",
+            dominio: dominio.value?? "",
+            alias: alias.value ?? "",
+            email: email.value?? "",
+            descripcion: descripcion.value ?? ""
         }))
 
         const axxios = await axios.create({ baseURL: "/api/" })

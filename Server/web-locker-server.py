@@ -237,7 +237,7 @@ def modificar_webs():
 
         valor = list(datos.values())
 
-        if not all(x == "" for x in valor):
+        if all(x == "" for x in valor):
 
             raise ValueError("Datos inavlidos o incompletos")
 
