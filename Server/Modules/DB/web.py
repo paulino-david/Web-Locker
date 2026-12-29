@@ -33,7 +33,7 @@ def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
             raise ValueError("Campo no reconocido")
         
         if valor[i]:
-            cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.web=%s".format(claves[i]),(valor[i],user,web))
+            cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(claves[i]),(valor[i],user,web))
 
     conn.commit()
 
