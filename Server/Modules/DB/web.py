@@ -22,18 +22,14 @@ def leer_datos_web_BBDD(conn,cursor,user,web):
 
 def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
 
-    claves = list(datos.keys())
-    valor = list(datos.values())
-
     CAMPOS_PERMITIDOS = ["nombre", "dominio", "alias", "email", "descripcion"]
     
+    for clave, valor in datos.items():
 
-    for i in range(len(claves)):
-        if claves[i] not in CAMPOS_PERMITIDOS:
+        if clave not in CAMPOS_PERMITIDOS:
             raise ValueError("Campo no reconocido")
         
-        if valor[i]:
-            cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(claves[i]),(valor[i],user,web))
+        cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(clave),(valor,user,web))
 
     conn.commit()
 
