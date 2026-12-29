@@ -253,10 +253,10 @@ def modificar_webs():
 
 
         modificar_web_BBDD(conn,cursor,user,web,datos)
-        jsonify(data="Datos no validos",icono="success"), 200
+        jsonify(data="Modificacion con exito",icono="success"), 200
 
     except PermissionError:
-        return jsonify(data="Datos no validos",icono="error"), 400
+        return jsonify(data="Datos no invalidos",icono="error"), 400
 
     except FileExistsError:
         return jsonify(data="Ya existe esta web",icono="error"), 409
@@ -265,7 +265,7 @@ def modificar_webs():
         return jsonify(data="Datos invalidos o incompletos",icono="error"), 400
 
     except KeyError:
-        return jsonify(data="Debe rellenar el nombre si rellena el dominio y viceversa",icono="error"), 400
+        return jsonify(data="Debe rellenar el nombre si rellena el dominio y viceversa",icono="error"), 405
 
 
 @app.post("/api/eliminar_web")

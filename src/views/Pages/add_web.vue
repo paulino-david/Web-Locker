@@ -115,6 +115,11 @@ const edita_web = async () => {
         else if (e.status == 400) {
             mialert("Datos invalidos o incompletos", "", "error", "top", false, true, true)
         }
+        
+        else if (e.status==405){
+            mialert("Debe rellenar el nombre si rellena el dominio y viceversa", "", "error", "top", false, true, true)
+
+        }
     }
 
     // console.log(formData.get("datos"))
