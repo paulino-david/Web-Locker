@@ -9,10 +9,10 @@ from Modules.DB.usuario import add_user,read_user,update_user,delete_user,verify
 from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo, caducar_codigo
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
 
-from Modules.DB.web import leer_datos_web,modificar_web_BBDD
+from Modules.DB.web import leer_datos_web_BBDD,modificar_web_BBDD
 
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
-from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web
+from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web,modificar_web
 
 from Modules.Functions.control_rutas import ruta_relacional
 
@@ -210,7 +210,7 @@ def leer_datos_webs():
     user = request.form["user"]
     web = request.form["web"]
 
-    datos_web = leer_datos_web(conn,cursor,user,web)
+    datos_web = leer_datos_web_BBDD(conn,cursor,user,web)
 
     if datos_web:
 
@@ -232,10 +232,34 @@ def modificar_webs():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
 
+        if datos.nombre and datos.dominio:
+            #Elimina los enlaces, sites-available y cambia el nombre de la web en /var/www
+            modificar_web(user,web,datos)
+
+            #Crea un nuevo sites-available
+            user_web_config_sites_available(user,datos.nombre,datos.dominio)
+
+            #Crea un nuevo enlace del available en enable
+            user_web_link_sites_enable(datos.nombre)
+
+        elif (datos.nombre and not datos.dominio) or (not datos.nombre and datos.dominio):
+
+            raise TypeError("Debe rellenar el nombre si rellena el dominio y viceversa") 
+
         modificar_web_BBDD(conn,cursor,user,web,datos)
 
     except PermissionError:
         return jsonify(data="Datos no validos",icono="error"), 400
+
+    except FileExistsError:
+        return jsonify(data="Ya existe esta web",icono="error"), 409
+
+    except ValueError:
+        return jsonify(data="Datos invalidos o incompletos",icono="error"), 400
+
+    except TypeError:
+        return jsonify(data="Debe rellenar el nombre si rellena el dominio y viceversa",icono="error"), 400
+
 
 @app.post("/api/eliminar_web")
 def eliminar_webs():

@@ -63,4 +63,3 @@ def añadir_hosts(dominio):
         stdout=subprocess.DEVNULL,  # tee repite la línea por stdout; la ocultamos
         check=True,
     )
-    print("Entrada añadida a /etc/hosts.")

@@ -5,7 +5,7 @@ import { mialert } from '@/js/sweetalert.js';
 // import Tarjeta from '@/Components/tarjeta.vue';
 
 import { router } from '@/router/index.js'
-import { onMounted, ref } from 'vue';
+import { onMounted, onUnmounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
 const web_site = ref()
@@ -82,25 +82,38 @@ const subirWeb = async () => {
 
 }
 
-const edita_web= async () =>{
+const edita_web = async () => {
 
-    const formData = new FormData()
+    try {
 
-    formData.append("user",user)
-    formData.append("web",datos_placeHolder.value?.nombre)
-    formData.append("datos",JSON.stringify({
-        nombre:nombre.value,
-        dominio:dominio.value,
-        alias:alias.value,
-        email:email.value,
-        descripcion:descripcion.value
-    }))
+        const formData = new FormData()
 
-    const axxios = await axios.creat({baseURL:"/api/"})
-    const api = await axxios.post("modificar_web",formData)
+        formData.append("user", user)
+        formData.append("web", datos_placeHolder.value?.nombre)
+        formData.append("datos", JSON.stringify({
+            nombre: nombre.value ?? "",
+            dominio: dominio.value ?? "",
+            alias: alias.value ?? "",
+            email: email.value ?? "",
+            descripcion: descripcion.value ?? ""
+        }))
 
-    const respuesta = await api.data
-    console.log(respuesta)
+        const axxios = await axios.create({ baseURL: "/api/" })
+        const api = await axxios.post("modificar_web", formData)
+
+        const respuesta = await api.data
+        console.log(respuesta)
+    }
+    catch (e) {
+
+        if (e.status == 409) {
+            mialert("Web ya existente", "", "error", "top", false, true, true)
+
+        }
+        else if (e.status == 400) {
+            mialert("Datos invalidos o incompletos", "", "error", "top", false, true, true)
+        }
+    }
 
     // console.log(formData.get("datos"))
 }
@@ -122,6 +135,9 @@ const datos_tarjeta = async () => {
 if (origin.value == "tarjeta") {
     onMounted(() => {
         datos_tarjeta()
+    })
+    onUnmounted(() => {
+        datos_placeHolder.value = undefined
     })
 }
 
@@ -152,28 +168,33 @@ if (origin.value == "tarjeta") {
 
                 <div class="mis_webs">
 
-                    <form @submit.prevent="()=>origin=='tarjeta'?edita_web():subirWeb()" class="formulario" action="">
+                    <form @submit.prevent="() => origin == 'tarjeta' ? edita_web() : subirWeb()" class="formulario"
+                        action="">
 
                         <div class="inputs">
                             <div class="input">
                                 <label for="Nombre">Nombre</label>
-                                <input name="Nombre" type="text" v-model="nombre" :placeholder="datos_placeHolder? datos_placeHolder.nombre : 'Web'">
+                                <input name="Nombre" type="text" v-model="nombre"
+                                    :placeholder="datos_placeHolder ? datos_placeHolder.nombre : 'Web'">
                             </div>
                             <div class="input">
                                 <label for="Dominio">Dominio</label>
-                                <input name="Dominio" type="text" v-model="dominio" :placeholder="datos_placeHolder? datos_placeHolder.dominio : 'web.com'">
+                                <input name="Dominio" type="text" v-model="dominio"
+                                    :placeholder="datos_placeHolder ? datos_placeHolder.dominio : 'web.com'">
                             </div>
                         </div>
 
                         <div class="inputs">
                             <div class="input">
                                 <label for="Alias">Alias</label>
-                                <input name="Alias" type="text" v-model="alias" :placeholder="datos_placeHolder? datos_placeHolder.alias : 'Un nombre breve de la web'"
+                                <input name="Alias" type="text" v-model="alias"
+                                    :placeholder="datos_placeHolder ? datos_placeHolder.alias : 'Un nombre breve de la web'"
                                     maxlength="10">
                             </div>
                             <div class="input">
                                 <label for="Email">Email</label>
-                                <input name="Email" type="email" v-model="email" :placeholder="datos_placeHolder? datos_placeHolder.email : 'web@gmail.com'">
+                                <input name="Email" type="email" v-model="email"
+                                    :placeholder="datos_placeHolder ? datos_placeHolder.email : 'web@gmail.com'">
                             </div>
                         </div>
 
@@ -181,7 +202,7 @@ if (origin.value == "tarjeta") {
                             <div class="input">
                                 <label for="Descripcion">Descripcion</label>
                                 <textarea name="Descripcion" v-model="descripcion" id=""
-                                    :placeholder="datos_placeHolder? datos_placeHolder.descripcion : 'Esta web sirve para ...'"></textarea>
+                                    :placeholder="datos_placeHolder ? datos_placeHolder.descripcion : 'Esta web sirve para ...'"></textarea>
                             </div>
 
                         </div>
@@ -218,8 +239,8 @@ if (origin.value == "tarjeta") {
                             </samp>
 
                         </h3>
-                        <h3 v-if="origin=='tarjeta'">
-                            
+                        <h3 v-if="origin == 'tarjeta'">
+
                             <samp>
                                 {{ datos_placeHolder?.nombre }}
                             </samp>

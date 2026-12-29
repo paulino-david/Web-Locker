@@ -12,7 +12,7 @@ def eliminar_web_BBDD(conn,cursor,user,web):
 
     return
 
-def leer_datos_web(conn,cursor,user,web):
+def leer_datos_web_BBDD(conn,cursor,user,web):
 
     cursor.execute("select W.nombre, W.dominio, W.alias, W.email, W.descripcion, W.Fecha_registro from web W inner join usuario U on U.id=W.IDUsuario where U.usuario=%s and W.nombre=%s",(user,web))
     
@@ -21,6 +21,10 @@ def leer_datos_web(conn,cursor,user,web):
     return datos_web
 
 def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
+
+    if not datos:
+
+        raise ValueError("Datos inavlidos o incompletos")
 
     claves = list(datos.keys())
     valor = list(datos.values())
@@ -31,6 +35,8 @@ def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
             cursor.execute("Update web set {}=%s where usuario=%s and web=%s".format(claves[i]),(valor[i],user,web))
 
             conn.commit()
+
+    return True
 
     
 

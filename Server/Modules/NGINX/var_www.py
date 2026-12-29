@@ -80,7 +80,30 @@ def leer_webs(user):
 
     return [{"web": web,"estado": True if web in enabled else False} for web in webs[:len(webs)-1]]
 
-# def modificar_web(conn,cursor,user,web)
+def modificar_web(user,nombre_web,datos):
+
+    webs = [web["web"] for web in leer_webs(user)]
+
+    if not list(filter(lambda web: web.lower()==datos.nombre.lower(),webs)):
+
+        #ELIMINAR LOS ENLACES Y AVAILABLE
+
+        #Desenlazar del enabled
+        subprocess.run(["unlink","/etc/nginx/sites-enabled/{web}".format(web=nombre_web)])
+
+        #Eliminar el available
+        subprocess.run(["rm","-rf","/etc/nginx/sites-available/{web}".format(web=nombre_web)])
+
+        #CREAR UNOS NUEVOS Y CAMBIAR EL NOMBRE DE LA WEB
+
+        #Cambiar el nombre de la web en /var/www
+        subprocess.run(["mv","/var/www/{user}/{web}".format(user=user,web=nombre_web),"/var/www/{user}/{web}".format(user=user,web=datos.nombre)])
+
+        return True
+
+    else:
+
+        raise FileExistsError("Nombre de ya usado")
 
 def eliminar_web(conn,cursor,user,web):
 
