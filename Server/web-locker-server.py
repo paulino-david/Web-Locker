@@ -235,13 +235,16 @@ def modificar_webs():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
 
-        if not datos:
+        valor = list(datos.values())
+
+        if not all(x == "" for x in valor):
+
             raise ValueError("Datos inavlidos o incompletos")
 
         elif (datos["nombre"] and not datos["dominio"]) or (not datos["nombre"] and datos["dominio"]):
 
-            raise KeyError("Debe rellenar el nombre si rellena el dominio y viceversa") 
-        
+                raise KeyError("Debe rellenar el nombre si rellena el dominio y viceversa") 
+            
         #Elimina los enlaces, sites-available y cambia el nombre de la web en /var/www
         modificar_web(user,web,datos)
 
