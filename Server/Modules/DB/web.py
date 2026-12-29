@@ -31,13 +31,17 @@ def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
 
         if valor:
 
-            if datos["nombre"]:
-                
-                cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(clave),(valor,user,datos["nombre"]))
+            if clave == "nombre":
+
+                cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(clave),(valor,user,web))
 
             else:
-        
-                cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(clave),(valor,user,web))
+                if datos["nombre"]:
+            
+                    cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(clave),(valor,user,datos["nombre"]))
+
+                else:
+                    cursor.execute("Update web W inner join usuario U on U.id=W.IDUsuario set W.{}=%s where U.usuario=%s and W.nombre=%s".format(clave),(valor,user,web))
 
             conn.commit()
 
