@@ -249,6 +249,7 @@ def modificar_webs():
             raise TypeError("Debe rellenar el nombre si rellena el dominio y viceversa") 
 
         modificar_web_BBDD(conn,cursor,user,web,datos)
+        jsonify(data="Datos no validos",icono="success"), 200
 
     except PermissionError:
         return jsonify(data="Datos no validos",icono="error"), 400
