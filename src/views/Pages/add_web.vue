@@ -102,6 +102,7 @@ const edita_web = async () => {
         const api = await axxios.post("modificar_web", formData)
 
         const respuesta = await api.data
+        mialert(respuesta.data, "", respuesta.icono, "top", false, true, true)
         console.log(respuesta)
     }
     catch (e) {
