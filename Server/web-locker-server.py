@@ -1,7 +1,7 @@
 from flask import Flask, request, jsonify
 from flask_cors import cross_origin, CORS
 from dotenv import load_dotenv
-import mysql.connector,os,resend
+import mysql.connector,os,resend,json
 
 from werkzeug.exceptions import BadRequestKeyError
 
@@ -226,7 +226,7 @@ def modificar_webs():
 
     user= request.form["user"]
     web = request.form["web"]
-    datos = request.form["datos"]
+    datos = json.load(request.form["datos"])
 
     try:
         if ruta_relacional([user]):

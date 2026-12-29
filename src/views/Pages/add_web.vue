@@ -106,6 +106,8 @@ const edita_web = async () => {
     }
     catch (e) {
 
+        console.log(e.code)
+
         if (e.status == 409) {
             mialert("Web ya existente", "", "error", "top", false, true, true)
 
