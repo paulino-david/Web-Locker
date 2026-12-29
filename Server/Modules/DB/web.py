@@ -25,10 +25,6 @@ def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
     claves = list(datos.keys())
     valor = list(datos.values())
 
-    if not valor:
-
-        raise ValueError("Datos inavlidos o incompletos")
-
     for i in range(len(claves)):
 
         if valor[i]:
