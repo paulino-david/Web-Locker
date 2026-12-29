@@ -226,7 +226,9 @@ def modificar_webs():
 
     user= request.form["user"]
     web = request.form["web"]
-    datos = json.load(request.form["datos"])
+    datos = json.loads(request.form["datos"])
+
+    print(datos)
 
     try:
         if ruta_relacional([user]):
