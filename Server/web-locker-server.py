@@ -234,17 +234,17 @@ def modificar_webs():
         if ruta_relacional([user]):
             raise PermissionError("Datos no validos")
 
-        if datos.nombre and datos.dominio:
+        if datos["nombre"] and datos["dominio"]:
             #Elimina los enlaces, sites-available y cambia el nombre de la web en /var/www
             modificar_web(user,web,datos)
 
             #Crea un nuevo sites-available
-            user_web_config_sites_available(user,datos.nombre,datos.dominio)
+            user_web_config_sites_available(user,datos["nombre"],datos["dominio"])
 
             #Crea un nuevo enlace del available en enable
-            user_web_link_sites_enable(datos.nombre)
+            user_web_link_sites_enable(datos["nombre"])
 
-        elif (datos.nombre and not datos.dominio) or (not datos.nombre and datos.dominio):
+        elif (datos["nombre"] and not datos["dominio"]) or (not datos["nombre"] and datos["dominio"]):
 
             raise TypeError("Debe rellenar el nombre si rellena el dominio y viceversa") 
 
