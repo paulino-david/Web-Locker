@@ -6,6 +6,7 @@ import { onMounted, ref } from 'vue';
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
 const webs = ref([])
+const trajeta_activa = ref()
 
 const informacion = ref()
 
@@ -25,7 +26,7 @@ onMounted( async () =>{
     await leer_webs()
 })
 
-const datos_tarjeta = async (web) => {
+const datos_tarjeta = async (web,index) => {
     const formData = new FormData()
     formData.append("user", user)
     formData.append("web",web)
@@ -36,6 +37,8 @@ const datos_tarjeta = async (web) => {
     const respuesta = await api.data
     informacion.value= respuesta.data
     console.log(informacion.value)
+
+    trajeta_activa.value = trajeta_activa.value === index ? null : index
 
 }
 
@@ -63,7 +66,12 @@ const datos_tarjeta = async (web) => {
 
                 <section class="seccion_webs">
 
-                    <Tarjeta @click="()=>datos_tarjeta(web.web)" :estado="web.estado" :webs="Array.from(webs)" :nombre=web.web v-for="web in Array.from(webs)" :reload="leer_webs"></Tarjeta>
+                    <Tarjeta @click="()=>datos_tarjeta(web.web,indice)" 
+                        :estado="web.estado"
+                        :webs="Array.from(webs)"
+                        :nombre=web.web v-for="web,indice in Array.from(webs)" :reload="leer_webs" :key="indice"
+                        :class="{activa: trajeta_activa==indice}">
+                    </Tarjeta>
 
                 </section>
             </div>

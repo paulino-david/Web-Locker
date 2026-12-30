@@ -18,8 +18,8 @@ def subir_web(conn,cursor,request,user):
 
     webs = [web["web"] for web in leer_webs(user)]
 
-    if not list(filter(lambda web: web.lower()==dominio.lower(),webs)):
-        print(list(filter(lambda web: web.lower()==dominio.lower(),webs)))
+    if not list(filter(lambda web: web.lower()==nombre.lower(),webs)):
+        print(list(filter(lambda web: web.lower()==nombre.lower(),webs)))
 
         if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
             raise PermissionError("Datos no validos")

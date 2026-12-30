@@ -8,7 +8,7 @@ import { router } from '@/router/index.js'
 import { onMounted, onUnmounted, ref } from 'vue';
 import { useRoute } from 'vue-router';
 
-const web_site = ref()
+const formulario = ref(null)
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
 const rutas = useRoute()
@@ -62,6 +62,8 @@ const subirWeb = async () => {
 
             console.log(respuesta)
             mialert("Web subida con exito", "", "success", "top", false, true, true)
+            formulario.value.reset()
+            file_choosen.value=undefined
         }
         else {
             mialert("Formulario incompleto", "", "error", "top", false, true, true)
@@ -104,6 +106,8 @@ const edita_web = async () => {
         const respuesta = await api.data
         mialert(respuesta.data, "", respuesta.icono, "top", false, true, true)
         console.log(respuesta)
+        formulario.value.reset()
+
     }
     catch (e) {
 
@@ -177,7 +181,7 @@ if (origin.value == "tarjeta") {
                 <div class="mis_webs">
 
                     <form @submit.prevent="() => origin == 'tarjeta' ? edita_web() : subirWeb()" class="formulario"
-                        action="">
+                        action="" ref="formulario">
 
                         <div class="inputs">
                             <div class="input">

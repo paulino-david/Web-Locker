@@ -105,6 +105,9 @@ defineProps({
             .borrar
                 background-color: rgba(244, 22, 22, 1)
 
+.activa
+    border: solid 4px #005A9C
+    // transition: .5s
 @media only screen and (max-width:480px)
     .tarjeta
         display: flex
