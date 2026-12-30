@@ -24,6 +24,9 @@ def subir_web(conn,cursor,request,user):
         if ruta_relacional([user,nombre,dominio,alias,email,descripcion]):
             raise PermissionError("Datos no validos")
 
+        #Subir en la base de datos
+        subir_web_BBDD(conn,cursor,user,nombre,dominio,alias,email,descripcion)
+
         #Crea el zip
         ruta_web_zip= os.path.join(RUTA,"{}.zip".format(nombre))
         zip.save(ruta_web_zip)
@@ -63,8 +66,6 @@ def subir_web(conn,cursor,request,user):
             #Elimina al zip despues de todo
             os.remove(ruta_web_zip)
 
-            #Subir en la base de datos
-            subir_web_BBDD(conn,cursor,user,nombre,dominio,alias,email,descripcion)
 
         return nombre,dominio
 
