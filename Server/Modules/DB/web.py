@@ -52,6 +52,6 @@ def buscar_web_BBDD(conn,cursor,user,web):
     cursor.execute("select W.nombre,W.estado_web from web W inner join usuario U on U.id=W.idUsuario where U.usuario=%s and W.nombre like %s",(user,"%{web}%".format(web=web)))
 
     webs = cursor.fetchall()
-    return [{w:e} for w,e in webs]
+    return [{"web":w,"estado":e} for w,e in webs]
 
 

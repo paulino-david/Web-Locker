@@ -5,7 +5,7 @@ import Tarjeta from '@/Components/tarjeta.vue';
 import { onMounted, ref } from 'vue';
 
 const user = JSON.parse(localStorage.getItem("User")) ?? ""
-const webs = ref([])
+const webs = ref()
 const trajeta_activa = ref()
 
 const informacion = ref()
@@ -55,7 +55,7 @@ const datos_tarjeta = async (web,index) => {
 <template>
 
     <div class="dashboard animate__animated animate__fadeIn">
-        <Header :webs="Array.from(webs)"></Header>
+        <Header :webs="webs" @busqueda="webs = $event"></Header>
         <Mini_menu></Mini_menu>
         <div class="webs">
             <div class="mis_webs">
@@ -69,7 +69,7 @@ const datos_tarjeta = async (web,index) => {
                     <Tarjeta @click="()=>datos_tarjeta(web.web,indice)" 
                         :estado="web.estado"
                         :webs="Array.from(webs)"
-                        :nombre=web.web v-for="web,indice in Array.from(webs)" :reload="leer_webs" :key="indice"
+                        :nombre=web.web v-for="web,indice in webs" :reload="leer_webs" :key="indice"
                         :class="{activa: trajeta_activa==indice}">
                     </Tarjeta>
 

@@ -13,24 +13,25 @@ const props = defineProps({
 })
 
 const busqueda = ref("")
+const emitir_busq = defineEmits(["busqueda"])
 
 const ruta = useRoute()
 console.log(ruta.query.origin)
 
 
-const buscar_web = async () =>{
+const buscar_web = async () => {
 
     const formData = new FormData()
-    formData.append("user",user)
-    formData.append("web",busqueda.value)
+    formData.append("user", user)
+    formData.append("web", busqueda.value)
 
-    const axxios = await axios.create({baseURL:"/api/"})
-    const api = await axxios.post("buscar_web",formData)
+    const axxios = await axios.create({ baseURL: "/api/" })
+    const api = await axxios.post("buscar_web", formData)
 
-    console.log(props.webs)
+    console.log(emitir_busq("busqueda"))
+    emitir_busq("busqueda",api.data.data)
 
-    props.webs = await api.data.data
-
+    // console.log(props.webs)
 }
 
 </script>
