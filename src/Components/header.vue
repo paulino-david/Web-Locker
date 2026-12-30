@@ -1,16 +1,37 @@
 <script setup>
 import { logOut_popout } from '@/js/popup';
 import { router } from '@/router/index.js';
+import { ref } from 'vue';
 import { useRoute } from 'vue-router';
 
+const user = JSON.parse(localStorage.getItem("User")) ?? ""
 
-defineProps({
+const props = defineProps({
     buscar: { type: Boolean, default: true },
     new_web: { type: Boolean, default: true },
     webs: { type: Array, default: [] }
 })
+
+const busqueda = ref("")
+
 const ruta = useRoute()
 console.log(ruta.query.origin)
+
+
+const buscar_web = async () =>{
+
+    const formData = new FormData()
+    formData.append("user",user)
+    formData.append("web",busqueda)
+
+    const axxios = await axios.create({baseURL:"/api/"})
+    const api = await axxios.post("buscar_web",formData)
+
+    console.log(await api.data.data)
+
+    // props.webs = await api.data.data
+
+}
 
 </script>
 
@@ -21,7 +42,7 @@ console.log(ruta.query.origin)
         </div>
         <div class="input-select" v-show="buscar">
             <div class="input">
-                <input type="search" placeholder="Buscar web" class="buscar">
+                <input type="search" @input="buscar_web" placeholder="Buscar web" v-model="busqueda" class="buscar">
                 <i class="fa-solid fa-magnifying-glass"></i>
             </div>
             <div class="select">

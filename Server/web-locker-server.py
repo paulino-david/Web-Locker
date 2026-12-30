@@ -9,7 +9,7 @@ from Modules.DB.usuario import add_user,read_user,update_user,delete_user,verify
 from Modules.DB.codigo_verificacion import generar_codigo_verf,verificar_codigo, caducar_codigo
 from Modules.DB.contrasena_temporal import add_passwd_temp,confirmar_registro_passwd
 
-from Modules.DB.web import leer_datos_web_BBDD,modificar_web_BBDD
+from Modules.DB.web import leer_datos_web_BBDD,modificar_web_BBDD,buscar_web_BBDD
 
 from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites_available,user_web_link_sites_enable
 from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web,modificar_web
@@ -224,6 +224,16 @@ def leer_datos_webs():
         return jsonify(data={"nombre":datos_web[0],"dominio":datos_web[1],"alias":datos_web[2],"email":datos_web[3],"descripcion":datos_web[4],"fecha_registro": fecha}), 200 
 
     return jsonify(data=datos_web),200
+
+@app.post("/api/buscar_web")
+def buscar_webs():
+
+    user = request.form["user"]
+    web = request.form["web"]
+
+    busqueda = buscar_web_BBDD(conn,cursor,user,web)
+
+    return jsonify(data=busqueda), 200
 
 @app.post("/api/modificar_web")
 def modificar_webs():
