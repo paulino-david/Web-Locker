@@ -55,6 +55,7 @@ const datos_tarjeta = async (web,index) => {
 <template>
 
     <div class="dashboard animate__animated animate__fadeIn">
+        <!-- el webs = $event es para decir que el evento use la variable dentro de el -->
         <Header :webs="webs" @busqueda="webs = $event"></Header>
         <Mini_menu></Mini_menu>
         <div class="webs">
