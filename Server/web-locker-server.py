@@ -186,6 +186,10 @@ def nueva_web():
 
     except FileExistsError:
         return jsonify(data="Ya existe esta web",icono="error"), 409
+
+    except mysql.connector.errors.IntegrityError:
+        return jsonify(data="Ya existe esta web",icono="error"), 409
+
         
 @app.post("/api/leer_webs")
 def leer_web():
