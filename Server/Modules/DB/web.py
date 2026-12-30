@@ -49,7 +49,7 @@ def modificar_web_BBDD(conn,cursor,user,web,datos:dict) -> bool:
 
 def buscar_web_BBDD(conn,cursor,user,web):
 
-    cursor.execute("select W.nombre from web W inner join usuario U on U.id=W.idUsuario where U.usuario=%s and W.nombre like %s",(user,"%{web}%".format(web=web)))
+    cursor.execute("select W.nombre,W.estado from web W inner join usuario U on U.id=W.idUsuario where U.usuario=%s and W.nombre like %s",(user,"%{web}%".format(web=web)))
 
     webs = cursor.fetchall()
     return webs

@@ -232,6 +232,7 @@ def buscar_webs():
     web = request.form["web"]
 
     busqueda = buscar_web_BBDD(conn,cursor,user,web)
+    print(busqueda)
 
     return jsonify(data=busqueda), 200
 

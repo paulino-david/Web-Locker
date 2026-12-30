@@ -55,7 +55,7 @@ const datos_tarjeta = async (web,index) => {
 <template>
 
     <div class="dashboard animate__animated animate__fadeIn">
-        <Header :webs="webs"></Header>
+        <Header :webs="Array.from(webs)"></Header>
         <Mini_menu></Mini_menu>
         <div class="webs">
             <div class="mis_webs">

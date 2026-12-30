@@ -22,14 +22,14 @@ const buscar_web = async () =>{
 
     const formData = new FormData()
     formData.append("user",user)
-    formData.append("web",busqueda)
+    formData.append("web",busqueda.value)
 
     const axxios = await axios.create({baseURL:"/api/"})
     const api = await axxios.post("buscar_web",formData)
 
-    console.log(await api.data.data)
+    console.log(props.webs)
 
-    // props.webs = await api.data.data
+    props.webs = await api.data.data
 
 }
 
