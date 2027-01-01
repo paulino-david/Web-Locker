@@ -15,7 +15,7 @@ from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites
 from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web,modificar_web
 
 from Modules.Functions.control_rutas import ruta_relacional
-from Server.Modules.Functions.email import enviar_codigo_verificacion
+from Modules.Functions.email import enviar_codigo_verificacion
 
 app = Flask("__main__")
 CORS(app,origins=["http://{}/".format(os.getenv("HOST"))])
@@ -140,7 +140,7 @@ def cambiar_contrasena():
         if verify_user(cursor,user):
             add_passwd_temp(cursor,conn,code,user)
 
-            
+
             codigo = generar_codigo_verf(cursor,conn,user)
             cursor.execute("Select email from usuario where usuario=%s",(user,))
             correo = cursor.fetchall()[0][0]
