@@ -8,6 +8,8 @@ def generar_codigo_verf(cursor,conn,usuario):
 
     conn.commit()
 
+    return codigo
+
 
 #Verificar codigo
 def verificar_codigo(cursor,conn,usuario,codigo):

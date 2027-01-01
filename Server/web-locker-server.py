@@ -15,6 +15,7 @@ from Modules.NGINX.etc_nginx import añadir_hosts,user_add,user_web_config_sites
 from Modules.NGINX.var_www import user_dir_www,subir_web,leer_webs,eliminar_web,modificar_web
 
 from Modules.Functions.control_rutas import ruta_relacional
+from Server.Modules.Functions.email import enviar_codigo_verificacion
 
 app = Flask("__main__")
 CORS(app,origins=["http://{}/".format(os.getenv("HOST"))])
@@ -60,11 +61,15 @@ def register():
 
         try:
             add_user(cursor,conn,user,passwd,email)
+            codigo = generar_codigo_verf(cursor,conn,user)
+            cursor.execute("Select email from usuario where usuario=%s",(user,))
+            correo = cursor.fetchall()[0][0]
+            enviar_codigo_verificacion(user,correo,codigo)
+
         except mysql.connector.errors.IntegrityError:
             #conn.rollback() #Para deshacer toda la transaccion actual y empezar de nuevo
             return jsonify(datos="Usuario ya existente"), 401
         
-        generar_codigo_verf(cursor,conn,user)
         return jsonify(datos="Done"), 201
     
     except PermissionError:
@@ -80,10 +85,19 @@ def regenerar_codigo_de_verificacion():
             raise PermissionError("Datos no validos")
 
         try:
-            generar_codigo_verf(cursor,conn,user)
+            codigo = generar_codigo_verf(cursor,conn,user)
+            if not verify_user(cursor,user):
+                raise PermissionError("Usuario no registrado")
+
+            cursor.execute("Select email from usuario where usuario=%s",(user,))
+            correo = cursor.fetchall()[0][0]
+            enviar_codigo_verificacion(user,correo,codigo)
             return jsonify(datos="Nuevo codigo generado"), 201
+        
         except mysql.connector.errors.IntegrityError:
             return jsonify(datos="Regenerando.."),201
+        except PermissionError:
+            return jsonify(datos="Usuario no registrado"), 401
 
     except PermissionError:
         return jsonify(data="Datos no validos",icono="error"),400
@@ -125,7 +139,12 @@ def cambiar_contrasena():
 
         if verify_user(cursor,user):
             add_passwd_temp(cursor,conn,code,user)
-            generar_codigo_verf(cursor,conn,user)
+
+            
+            codigo = generar_codigo_verf(cursor,conn,user)
+            cursor.execute("Select email from usuario where usuario=%s",(user,))
+            correo = cursor.fetchall()[0][0]
+            enviar_codigo_verificacion(user,correo,codigo)
             return jsonify(datos=True,icon="success"), 200
         
         return jsonify(datos=False,icon="error"), 404

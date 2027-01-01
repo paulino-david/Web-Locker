@@ -62,13 +62,15 @@ const buscar_web = async () => {
             </button>
             <button
                 :style="{ display: origen == 'Dashboard' ? 'none' : 'flex', fontSize: '14rem', backgroundColor: '#cb0d0d4d', color: 'red' }"
-                @click="() => logOut_popout()" class="menu animate__animated animate__slideInUp logout">
+                @click="() => logOut_popout()" class="menu logout">
                 <i class="fa-solid fa-right-from-bracket"
                     :style="{ display: origen == 'Dashboard' ? 'none' : 'flex', fontSize: '1.3rem' }"></i>
                 <!-- <i  class="fa-solid fa-person-walking-arrow-right" :style="{ display: origen == 'Dashboard' ? 'none' : 'flex',fontSize:'1.3rem' }"></i> -->
             </button>
             <div class="perfil">
-                <img src="../../img/Perfil_pro.jpeg" alt="">
+                <h1>
+                    {{ user.slice(0,1) }}
+                </h1>
             </div>
 
         </div>
@@ -76,6 +78,7 @@ const buscar_web = async () => {
 </template>
 
 <style lang="sass">
+
 
 .logout
     width: auto !important
@@ -154,10 +157,18 @@ const buscar_web = async () => {
             font-size: 1rem
         .perfil
             width: 15%
+            cursor: pointer
             // height: 50%
-            img
+            h1
                 width: 100%
-                border-radius: 20rem
+                height: 100%
+                display: flex
+                justify-content: center
+                align-items: center
+                font-size: 1.5rem
+                border-radius: 50%
+                padding: .3rem 1.3rem
+                background-color: rgba(0, 0, 0, 0.15)
 
 @media only screen and (max-width:480px)
     .add-web-btn
