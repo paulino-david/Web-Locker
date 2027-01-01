@@ -3,6 +3,11 @@ from email.message import EmailMessage
 import os, smtplib
 
 def enviar_codigo_verificacion(nombre,to,codigo):
+
+    print("Enviando correo a: ",to)
+    print("Codigo: ",codigo)
+    print("Nombre: ",nombre)
+
     remitente = os.getenv("FROM_EMAIL")
     passwd = os.getenv("TOKEN_EMAIL")
     # try:
